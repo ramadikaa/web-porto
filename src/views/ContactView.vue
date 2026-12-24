@@ -1,21 +1,62 @@
 <template>
   <transition name="fadeZoomOut">
-    <section class="px-5 md:px-10 flex flex-col justify-center items-center min-h-[calc(100vh-11rem)] fade-zoom-out">
+    <section class="px-5 md:px-10 py-6 flex flex-col justify-center items-center min-h-[calc(100vh-11rem)] fade-zoom-out">
       <div class="w-full max-w-xl bg-[#1e1e1f] border border-[#383838] rounded-2xl px-6 py-10 md:px-12 md:py-14 text-center">
         <h2 class="text-2xl md:text-3xl font-bold text-white mb-3">Let's Connect!</h2>
         <p class="text-sm md:text-base text-gray-300 mb-8 max-w-md mx-auto leading-relaxed">
-          Feel free to reach out through any of the platforms below.
+          Open to opportunities in AI/ML, data engineering, and fullstack development. Feel free to reach out!
         </p>
 
-        <div class="flex flex-wrap justify-center gap-4">
+        <!-- Primary Email Card -->
+        <div class="mb-6 rounded-xl bg-[#141416] border border-[#2f2f33] px-4 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <a
+            href="mailto:muhamadramadika3@gmail.com"
+            class="inline-flex items-center gap-2.5 text-sm text-gray-200 hover:text-[#add8e6] transition-colors break-all"
+          >
+            <i class="fas fa-envelope text-[#add8e6]"></i>
+            <span>muhamadramadika3@gmail.com</span>
+          </a>
+          <button
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-blue-200/10 text-blue-200 border border-blue-200/30 hover:bg-[#add8e6] hover:text-[#101318] transition-colors flex-shrink-0"
+            @click="copyEmail"
+          >
+            <i :class="copied ? 'fas fa-check' : 'far fa-copy'"></i>
+            <span>{{ copied ? 'Copied!' : 'Copy Email' }}</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap sm:justify-center gap-3">
+          <a
+            href="https://www.linkedin.com/in/muhamad-ramadika-ardiansyah-s-kom-10249b27b/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+            class="social-pill justify-center"
+          >
+            <i class="fab fa-linkedin text-lg"></i>
+            <span class="text-sm font-medium">LinkedIn</span>
+          </a>
+
+          <a
+            href="https://github.com/ramadikaa"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub"
+            class="social-pill justify-center"
+          >
+            <i class="fab fa-github text-lg"></i>
+            <span class="text-sm font-medium">GitHub</span>
+          </a>
+
           <a
             href="https://wa.me/+6281210638157"
             target="_blank"
             rel="noreferrer"
             aria-label="WhatsApp"
-            class="social-pill"
+            class="social-pill justify-center"
           >
-            <i class="fab fa-whatsapp text-xl"></i>
+            <i class="fab fa-whatsapp text-lg"></i>
             <span class="text-sm font-medium">WhatsApp</span>
           </a>
 
@@ -24,21 +65,10 @@
             target="_blank"
             rel="noreferrer"
             aria-label="Instagram"
-            class="social-pill"
+            class="social-pill justify-center"
           >
-            <i class="fab fa-instagram text-xl"></i>
+            <i class="fab fa-instagram text-lg"></i>
             <span class="text-sm font-medium">Instagram</span>
-          </a>
-
-          <a
-            href="https://www.linkedin.com/in/muhamad-ramadika-10249b27b/"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="LinkedIn"
-            class="social-pill"
-          >
-            <i class="fab fa-linkedin text-xl"></i>
-            <span class="text-sm font-medium">LinkedIn</span>
           </a>
         </div>
       </div>
@@ -65,6 +95,7 @@ export default {
   name: "ContactView",
   data() {
     return {
+      copied: false,
       formData: {
         name: '',
         message: ''
@@ -75,6 +106,23 @@ export default {
     }
   },
   methods: {
+    async copyEmail() {
+      const email = 'muhamadramadika3@gmail.com';
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch {
+        const input = document.createElement('input');
+        input.value = email;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        document.body.removeChild(input);
+      }
+      this.copied = true;
+      setTimeout(() => {
+        this.copied = false;
+      }, 2000);
+    },
     showCaptcha() {
       this.showCaptchaModal = true;
       this.$nextTick(() => {

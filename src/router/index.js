@@ -27,38 +27,27 @@ const routes = [
     meta: { title: 'Certificate' }
   },
   {
-    path: '/blog',
-    name: 'blog',
-    component: () => import('../views/BlogView.vue'),
-    meta: { title: 'Blog' }
-  },
-  {
-    path: '/read/:slug/:id',
-    name: 'articleDetail',
-    component: () => import('../views/ArticleView.vue'),
-    meta: { title: 'Blog' }
-  },
-  {
     path: '/contact',
     name: 'contact',
     component: () => import('../views/ContactView.vue'),
     meta: { title: 'Contact' }
   },
   {
-    path: '/file',
-    name: 'file',
-    component: () => import('../views/FileView.vue'),
-    meta: { title: 'File' }
+    path: '/:pathMatch(.*)*',
+    redirect: '/'
   }
 ]
 
 const router = createRouter({
   history: createWebHistory(process.env.BASE_URL),
-  routes
+  routes,
+  scrollBehavior() {
+    return { top: 0 }
+  }
 })
 
 router.beforeEach((to, from, next) => {
-  document.title = to.meta.title + ' - Portfolio';
+  document.title = (to.meta.title || 'Home') + ' - Muhamad Ramadika';
   next();
 });
 

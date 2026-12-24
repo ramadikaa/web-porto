@@ -2,7 +2,7 @@
     <a
       :href="resumePath"
       download="Resume_M.Ramadika.pdf"
-      class="flex items-center py-2 px-4 mx-auto text-sm font-medium rounded-lg border transition duration-300 md:py-2.5 md:px-5 md:mx-0 text-blue-200 border-blue-200 hover:bg-blue-200 hover:bg-opacity-10 bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-200 focus:ring-opacity-50 w-fit"
+      class="flex items-center justify-center py-2 px-4 text-sm font-medium rounded-lg border transition duration-300 md:py-2.5 md:px-5 text-blue-200 border-blue-200 hover:bg-blue-200 hover:bg-opacity-10 bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-200 focus:ring-opacity-50 w-fit"
       @click="trackDownload"
     >
       <svg 

@@ -289,18 +289,70 @@ export default {
           >
         </div>
 
-        <div class="flex-1 text-sm md:text-base text-gray-200 leading-relaxed text-justify space-y-4">
+        <div class="flex-1 text-sm md:text-base text-gray-200 leading-relaxed text-left sm:text-justify space-y-4">
           <p class="fadein-slide fadeins-1">
-            Hello! My name is Muhamad Ramadika Ardiansyah, but you can call me Rama. I am currently an Informatics Engineering student at the National Institute of Technology in Bandung.
+            Hello! My name is Muhamad Ramadika Ardiansyah, S.Kom., but you can call me Rama. I am an Informatics Engineering graduate from the National Institute of Technology (ITENAS) Bandung, graduating with Cumlaude honors (GPA 3.75/4.00).
           </p>
           <p class="fadein-slide fadeins-2">
-            My fascination with technology extends beyond the academic realm. I am particularly intrigued by emerging trends in artificial intelligence, software development, and data science. Exploring the ever-evolving landscape of technology allows me to stay at the forefront of innovation.
+            I focus on data engineering, machine learning, and fullstack software development. Currently, I contribute as a Technical Staff Intern in the Instrumentation, Data, and Information Team at PVMBG (Kementerian ESDM), supporting geospatial data processing, information systems, and IT infrastructure security.
           </p>
           <p class="fadein-slide fadeins-3">
-            In addition to my academic pursuits, I am actively involved in campus organizations. Being a part of these groups not only enhances my leadership and teamwork skills but also provides valuable insights into applying technology solutions in real-world scenarios. I believe in the power of collaboration and continuous learning to navigate the dynamic field of technology successfully.
+            Beyond technical work, I have built strong leadership and collaboration skills through academic roles—including coordinating Machine Learning and Database labs—as well as serving as Chairman of HMIF Itenas 2025. I believe in combining technical depth with clear communication to build reliable, impactful solutions.
           </p>
         </div>
       </section>
+    </article>
+
+    <!-- Education Section -->
+    <article class="text-left text-blue-50">
+      <header class="mb-6">
+        <h2 class="text-2xl md:text-3xl font-bold text-white fadein-bot flex items-center gap-4">
+          <span class="h-[1px] w-10 md:w-16 bg-blue-200/70"></span>
+          <span>Education</span>
+        </h2>
+      </header>
+
+      <div class="rounded-2xl border border-[#383838] bg-[#1e1e1f] p-5 md:p-7 hover:border-blue-200/40 transition-colors">
+        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+          <div class="flex items-start gap-4 min-w-0">
+            <div class="h-14 w-14 md:h-16 md:w-16 flex-shrink-0 rounded-xl bg-white/95 p-1.5 flex items-center justify-center overflow-hidden shadow-sm">
+              <img
+                src="/img/experience/itenas.png"
+                alt="Institut Teknologi Nasional (ITENAS)"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-contain"
+              >
+            </div>
+            <div class="min-w-0">
+              <h3 class="text-lg md:text-xl font-semibold text-white leading-snug">
+                Institut Teknologi Nasional (ITENAS) Bandung
+              </h3>
+              <p class="text-sm md:text-base text-blue-200 font-medium mt-0.5">
+                Bachelor of Informatics Engineering (S.Kom.)
+              </p>
+              <div class="flex flex-wrap gap-2 mt-3">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#add8e6]/15 text-[#add8e6] border border-[#add8e6]/35">
+                  <i class="fas fa-award text-[10px]"></i> Cumlaude
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/5 text-gray-200 border border-[#383838]">
+                  GPA 3.75 / 4.00
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-xs sm:text-right flex-shrink-0 pl-[4.5rem] sm:pl-0">
+            <div class="text-gray-200 font-medium text-sm">Sep 2022 – Sep 2026</div>
+            <div class="text-gray-400 mt-0.5">Bandung, West Java</div>
+          </div>
+        </div>
+
+        <div class="mt-5 pt-4 border-t border-[#2f2f31] text-xs sm:text-sm text-gray-300 leading-relaxed">
+          <span class="text-white font-medium">Final Year Thesis:</span>
+          Implementation of Deep Learning for Motor Imagery Classification Based on 4-Channel Electroencephalogram (Muse S Gen 2) — evaluating 4 architectures across 28 subjects with Grad-CAM interpretability and edge-efficiency analysis.
+        </div>
+      </div>
     </article>
 
     <!-- Experience Section -->
@@ -482,58 +534,58 @@ export default {
           </ul>
         </div>
 
-        <div v-show="activeTab === 1" class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 md:gap-5">
+        <div v-show="activeTab === 1" class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 md:gap-5">
           <div
             v-for="item in tech"
             :key="item.id"
-            class="item-tech h-20 md:h-24 flex cursor-pointer items-center gap-3 rounded-xl border border-blue-200/40 bg-[#1e1e1f]/60 px-3 md:px-4 hover:bg-blue-200/10 hover:border-blue-200 transition-colors"
+            class="item-tech h-[72px] sm:h-20 md:h-24 flex cursor-pointer items-center gap-2.5 sm:gap-3 rounded-xl border border-blue-200/40 bg-[#1e1e1f]/60 px-2.5 sm:px-3 md:px-4 hover:bg-blue-200/10 hover:border-blue-200 transition-colors"
           >
             <div
-              class="flex h-11 w-11 md:h-12 md:w-12 flex-shrink-0 items-center justify-center rounded-lg"
-              :class="item.lightBg ? 'bg-white/90 p-1.5' : ''"
+              class="flex h-9 w-9 sm:h-11 sm:w-11 md:h-12 md:w-12 flex-shrink-0 items-center justify-center rounded-lg"
+              :class="item.lightBg ? 'bg-white/90 p-1 sm:p-1.5' : ''"
             >
               <img
                 :alt="item.name"
                 loading="lazy"
                 decoding="async"
-                class="img-tech h-9 w-9 md:h-10 md:w-10 object-contain drop-shadow-lg"
+                class="img-tech h-7 w-7 sm:h-9 sm:w-9 md:h-10 md:w-10 object-contain drop-shadow-lg"
                 :src="item.imageUrl"
               >
             </div>
             <div class="min-w-0 flex flex-col justify-center">
-              <div class="tech-name text-sm md:text-base font-medium text-white truncate">
+              <div class="tech-name text-xs sm:text-sm md:text-base font-medium text-white truncate">
                 {{ item.name }}
               </div>
-              <div class="status-tech text-xs text-blue-200 truncate">
+              <div class="status-tech text-[10px] sm:text-xs text-blue-200 truncate">
                 {{ item.status }}
               </div>
             </div>
           </div>
         </div>
 
-        <div v-show="activeTab === 2" class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 md:gap-5">
+        <div v-show="activeTab === 2" class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 md:gap-5">
           <div
             v-for="item in tools"
             :key="item.id"
-            class="item-tech h-20 md:h-24 flex cursor-pointer items-center gap-3 rounded-xl border border-blue-200/40 bg-[#1e1e1f]/60 px-3 md:px-4 hover:bg-blue-200/10 hover:border-blue-200 transition-colors"
+            class="item-tech h-[72px] sm:h-20 md:h-24 flex cursor-pointer items-center gap-2.5 sm:gap-3 rounded-xl border border-blue-200/40 bg-[#1e1e1f]/60 px-2.5 sm:px-3 md:px-4 hover:bg-blue-200/10 hover:border-blue-200 transition-colors"
           >
             <div
-              class="flex h-11 w-11 md:h-12 md:w-12 flex-shrink-0 items-center justify-center rounded-lg"
-              :class="item.lightBg ? 'bg-white/90 p-1.5' : ''"
+              class="flex h-9 w-9 sm:h-11 sm:w-11 md:h-12 md:w-12 flex-shrink-0 items-center justify-center rounded-lg"
+              :class="item.lightBg ? 'bg-white/90 p-1 sm:p-1.5' : ''"
             >
               <img
                 :alt="item.name"
                 loading="lazy"
                 decoding="async"
-                class="img-tech h-9 w-9 md:h-10 md:w-10 object-contain drop-shadow-lg"
+                class="img-tech h-7 w-7 sm:h-9 sm:w-9 md:h-10 md:w-10 object-contain drop-shadow-lg"
                 :src="item.imageUrl"
               >
             </div>
             <div class="min-w-0 flex flex-col justify-center">
-              <div class="tech-name text-sm md:text-base font-medium text-white truncate">
+              <div class="tech-name text-xs sm:text-sm md:text-base font-medium text-white truncate">
                 {{ item.name }}
               </div>
-              <div class="status-tech text-xs text-blue-200 truncate">
+              <div class="status-tech text-[10px] sm:text-xs text-blue-200 truncate">
                 {{ item.status }}
               </div>
             </div>
