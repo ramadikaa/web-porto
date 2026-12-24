@@ -1,53 +1,66 @@
 <template>
-  <div class="max-w-7xl mx-auto flex flex-col relative">
+  <div class="min-h-screen flex flex-col relative">
     <!-- Speed Insights Component -->
     <SpeedInsights />
-    
-    <nav class="max-w-7xl px-5 md:fixed top-0 z-[98] w-screen backdrop-blur-md bg-[#121212] bg-opacity-80">
-      <div class="container mx-auto flex flex-wrap items-center justify-between">
-        <button @click="redirectToHome" class="flex">
-          <span class="self-center text-lg text-[#add8e6] font-semibold whitespace-nowrap fadein-bot hover:text-blue-100">Ramadika();</span>
+
+    <header class="fixed top-0 left-0 right-0 z-[98] w-full backdrop-blur-md bg-[#121212]/80 border-b border-[#242426]/60">
+      <nav class="max-w-7xl mx-auto px-5 md:px-10 py-4 md:py-5 flex items-center justify-between">
+        <button @click="redirectToHome" class="flex items-center">
+          <span class="self-center text-lg md:text-xl text-[#add8e6] font-semibold whitespace-nowrap hover:text-blue-100 transition-colors">
+            Ramadika();
+          </span>
         </button>
-        <div class="flex md:order-2 fadein-bot">
-          <a href="https://www.linkedin.com/in/muhamad-ramadika-10249b27b/"><img class="w-9 rounded" src="https://images.seeklogo.com/logo-png/38/1/linkedin-black-icon-logo-png_seeklogo-387472.png" alt="github"></a>
-        </div>
-        <div class="hidden md:flex justify-between items-center w-full md:w-auto md:order-1" id="mobile-menu-3">
-          <ul class="flex-col md:flex-row flex md:space-x-8 mt-4 md:mt-0 md:text-sm md:font-medium">
+
+        <div class="hidden md:flex justify-center items-center" id="desktop-menu">
+          <ul class="flex flex-row space-x-8 text-sm font-medium">
             <li>
-              <router-link to="/" class="fadein-bot text-gray-700 hover:bg-gray-50 border-b border-gray-100 md:hover:bg-transparent md:border-0 block pl-3 pr-4 py-2 md:hover:text-gray-500 md:p-0" aria-current="page">Home</router-link>
+              <router-link to="/" class="nav-link" aria-current="page">Home</router-link>
             </li>
             <li>
-              <router-link to="/about" class="fadein-bot fadein-1 text-gray-700 hover:bg-gray-50 border-b border-gray-100 md:hover:bg-transparent md:border-0 block pl-3 pr-4 py-2 md:hover:text-gray-500 md:p-0">About</router-link>
-            </li>
-            
-            <li>
-              <router-link to="/portfolio" class="fadein-bot fadein-2 text-gray-700 hover:bg-gray-50 border-b border-gray-100 md:hover:bg-transparent md:border-0 block pl-3 pr-4 py-2 md:hover:text-gray-500 md:p-0">Project</router-link>
+              <router-link to="/about" class="nav-link">About</router-link>
             </li>
             <li>
-              <router-link to="/certificate" class="fadein-bot fadein-3 text-gray-700 hover:bg-gray-50 border-b border-gray-100 md:hover:bg-transparent md:border-0 block pl-3 pr-4 py-2 md:hover:text-gray-500 md:p-0">Certificate</router-link>
+              <router-link to="/portfolio" class="nav-link">Project</router-link>
             </li>
             <li>
-              <router-link to="/contact" class="fadein-bot fadein-5 text-gray-700 hover:bg-gray-50 border-b border-gray-100 md:hover:bg-transparent md:border-0 block pl-3 pr-4 py-2 md:hover:text-gray-500 md:p-0">Contact</router-link>
+              <router-link to="/certificate" class="nav-link">Certificate</router-link>
+            </li>
+            <li>
+              <router-link to="/contact" class="nav-link">Contact</router-link>
             </li>
           </ul>
         </div>
-      </div>
-    </nav>
 
-    <div class="md:mt-[100px]">
+        <div class="flex items-center gap-3">
+          <a
+            href="https://www.linkedin.com/in/muhamad-ramadika-10249b27b/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn profile"
+            title="LinkedIn"
+            class="w-9 h-9 rounded-lg border border-[#383838] bg-[#1e1e1f] flex items-center justify-center text-gray-200 hover:text-[#add8e6] hover:border-[#add8e6] transition-colors"
+          >
+            <i class="fab fa-linkedin-in text-base"></i>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="max-w-7xl w-full mx-auto flex-1 pt-20 md:pt-24 pb-24 md:pb-10">
       <router-view />
-    </div>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <footer class="block md:hidden fixed bottom-0 left-0 right-0 z-[98] rounded-t-2xl border-t border-[#383838] bg-[#121212]/90 backdrop-blur-md">
+      <nav class="flex justify-around items-center py-3 px-2 text-xs font-medium">
+        <router-link to="/" class="mobile-nav-link">Home</router-link>
+        <router-link to="/about" class="mobile-nav-link">About</router-link>
+        <router-link to="/portfolio" class="mobile-nav-link">Project</router-link>
+        <router-link to="/certificate" class="mobile-nav-link">Certificate</router-link>
+        <router-link to="/contact" class="mobile-nav-link">Contact</router-link>
+      </nav>
+    </footer>
   </div>
-  <footer class="block md:hidden fixed bottom-0 left-0 right-0 rounded-t-3xl border border-[#383838] bg-[#121212] bg-opacity-80 backdrop-blur-md backdrop-opacity-90">
-    <!-- <nav class="flex justify-around py-4 text-xs">
-      <router-link to="/" class="text-gray-300 hover:text-white">Home</router-link>
-      <router-link to="/about" class="text-gray-300 hover:text-white">About</router-link>
-      <router-link to="/portfolio" class="text-gray-300 hover:text-white">Project</router-link>
-      <router-link to="/certificate" class="text-gray-300 hover:text-white">Certificate</router-link>
-      <router-link to="/blog" class="text-gray-300 hover:text-white">Blog</router-link>
-      <router-link to="/contact" class="text-gray-300 hover:text-white">Contact</router-link>
-    </nav> -->
-  </footer>
 </template>
 
 <script>
@@ -75,8 +88,8 @@ export default {
 }
 
 ::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -89,59 +102,93 @@ export default {
   border-radius: 5px;
 }
 
-::-webkit-scrollbar-button {
-  width: 20px;
-}
-
 body {
   font-family: 'Poppins', sans-serif;
   background: hsl(0, 0%, 7%);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #2c3e50;
-  height: 100vh;
+  color: #f1f5f9;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: scroll;
 }
 
-nav {
-  padding: 30px;
-}
-
-nav a {
-  font-weight: bold;
-  color: #2c3e50;
-  transition: color 0.3s;
-}
-
-nav a.router-link-exact-active {
+.nav-link {
+  position: relative;
   display: inline-flex;
   flex-direction: column;
-  color: white;
-  transition: color 0.3s;
+  font-weight: 500;
+  color: #9ca3af;
+  transition: color 0.25s ease;
 }
 
-nav a.router-link-exact-active::after {
-  display: inline-block;
+.nav-link:hover {
+  color: #ffffff;
+}
+
+.nav-link.router-link-exact-active {
+  color: #ffffff;
+}
+
+.nav-link.router-link-exact-active::after {
+  display: block;
   content: "";
-  margin-top: 0.08em;
+  margin-top: 4px;
   width: 100%;
-  height: 4px;
-  border-radius: 2px;
+  height: 3px;
+  border-radius: 9999px;
   background-color: #add8e6;
 }
 
-nav a.router-link-exact-active:hover {
-  color: white;
+.mobile-nav-link {
+  color: #9ca3af;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-@keyframes fadeInLeft {
-  0% {
+.mobile-nav-link.router-link-exact-active {
+  color: #add8e6;
+  background-color: rgba(173, 216, 230, 0.12);
+}
+
+.fadein-bot {
+  opacity: 0;
+  animation: fadeInBot 0.5s ease-out forwards;
+}
+
+@keyframes fadeInBot {
+  from {
     opacity: 0;
-    transform: translateX(-100%);
+    transform: translateY(-12px);
   }
-  100% {
+  to {
     opacity: 1;
-    transform: translateX(0);
+    transform: translateY(0);
+  }
+}
+
+.fadein-up {
+  opacity: 0;
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fadein-bot,
+  .fadein-up {
+    animation: none;
+    opacity: 1;
   }
 }
 </style>

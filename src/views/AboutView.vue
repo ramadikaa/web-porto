@@ -3,79 +3,208 @@ export default {
   data() {
     return {
       activeTab: 1,
-      tech: [
+      activeExpTab: 1,
+      workExperiences: [
         {
           id: 1,
-          name: 'HTML',
-          imageUrl: 'https://cdn-icons-png.flaticon.com/512/1051/1051277.png',
-          status: 'Beginner'
+          role: 'Technical Staff – Instrumentation, Data, and Information Team',
+          company: 'Kementerian ESDM (Energi dan Sumber Daya Mineral)',
+          logo: '/img/experience/esdm.png',
+          type: 'Internship',
+          period: 'Nov 2026 – Present',
+          location: 'Bandung, West Java · On-site',
+          description: 'Contributing to technical operations within the Instrumentation, Data, and Information Working Team at the Center for Volcanology and Geological Hazard Mitigation (PVMBG), supporting geospatial data processing, information systems management, and IT infrastructure security for geological hazard monitoring and mitigation.',
+          skills: ['Data Engineering', 'ETL', 'Geospatial Data', 'IT Infrastructure']
         },
         {
           id: 2,
-          name: 'CSS',
-          imageUrl: 'https://cdn-icons-png.flaticon.com/512/732/732190.png',
-          status: 'Beginner'
+          role: 'Machine Learning Laboratory Assistant Coordinator',
+          company: 'Institut Teknologi Nasional (ITENAS)',
+          logo: '/img/experience/itenas.png',
+          type: 'Part-time',
+          period: 'Feb 2026 – Jul 2026',
+          location: 'Bandung, West Java · On-site',
+          description: 'Coordinated laboratory operations and led a team of assistants for Machine Learning practicums. Developed comprehensive Python lab modules on supervised and unsupervised learning and mentored students in model evaluation (MAE, MSE, R²).',
+          skills: ['Machine Learning', 'Data Science', 'Python']
         },
         {
           id: 3,
-          name: 'Javascript',
-          imageUrl: 'https://cdn.jsdelivr.net/npm/programming-languages-logos@0.0.3/src/javascript/javascript.svg',
-          status: 'Beginner'
+          role: 'Fullstack Developer',
+          company: 'Dinas Lingkungan Hidup',
+          logo: '/img/experience/cimahi.png',
+          type: 'Internship',
+          period: 'Oct 2024 – Feb 2025',
+          location: 'Kota Cimahi, West Java · Hybrid',
+          description: 'Developed a user-friendly web platform at DLH Cimahi to enhance environmental data management, resulting in faster data retrieval and improved internal workflows.',
+          skills: ['Web Development', 'Web Design']
         },
         {
           id: 4,
-          name: 'VueJS',
-          imageUrl: 'https://cdn.iconscout.com/icon/free/png-256/free-vue-282497.png?f=webp',
-          status: 'Beginner'
+          role: 'Database Programming Laboratory Assistant',
+          company: 'Institut Teknologi Nasional (ITENAS)',
+          logo: '/img/experience/itenas.png',
+          type: 'Part-time',
+          period: 'Oct 2024 – Jan 2025',
+          location: 'Bandung, West Java · On-site',
+          description: 'Led practical sessions and mentored students on SQL, ERD modeling, and relational database design using MySQL and PostgreSQL. Collaborated with lecturers to design weekly database lab modules.',
+          skills: ['Databases', 'DBMS', 'SQL', 'PostgreSQL']
+        }
+      ],
+      organizations: [
+        {
+          id: 1,
+          name: 'Himpunan Mahasiswa Informatika (HMIF) ITENAS',
+          logo: '/img/experience/hmif.png',
+          type: '2 yrs 5 mos',
+          location: 'Bandung, West Java · On-site',
+          roles: [
+            {
+              title: 'Chairman of HMIF Itenas',
+              period: 'Jan 2025 – Dec 2025',
+              description: 'Led HMIF Itenas to foster collaboration, innovation, and member self-development. Designed the administration period, aligned strategic plans with association goals, and managed department and division performance.',
+              skills: ['Leadership', 'Strategic Planning']
+            },
+            {
+              title: 'Head of Internal Audit',
+              period: 'Jul 2024 – Jan 2025',
+              description: 'Ensured organizational activities complied with policies and standards by developing audit plans, analyzing data, preparing reports, and delivering recommendations for transparency and accountability.',
+              skills: ['Audit Management']
+            },
+            {
+              title: 'Chairman of Election Commission',
+              period: 'Mar 2024 – Jul 2024',
+              description: 'Orchestrated transparent and fair student elections from registration to voting, establishing regulations, coordinating outreach, and strengthening confidence in the democratic process.',
+              skills: ['Event Planning', 'Event Management']
+            },
+            {
+              title: 'Staff of Supervision and Enforcement Division',
+              period: 'Aug 2023 – Jun 2024',
+              description: 'Monitored organizational activities and policies through routine inspections, investigation of violations, and recommendations to maintain transparency and member compliance.',
+              skills: ['Supervisory Skills']
+            }
+          ]
+        },
+        {
+          id: 2,
+          name: 'Badan Eksekutif Keluarga Mahasiswa Itenas',
+          logo: '/img/experience/km-itenas.jpg',
+          type: 'Part-time',
+          location: 'Bandung, West Java · On-site',
+          roles: [
+            {
+              title: 'Staff of the Ministry of Internal Affairs',
+              period: 'Nov 2023 – Oct 2024',
+              description: 'Fostered harmony and cooperation among campus student associations through regular communication, collaboration guidelines, joint activities, and conflict resolution.',
+              skills: ['Communication', 'Collaboration']
+            }
+          ]
+        }
+      ],
+      tech: [
+        {
+          id: 1,
+          name: 'Python',
+          imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg',
+          status: 'ML, Data & Backend'
+        },
+        {
+          id: 2,
+          name: 'PyTorch',
+          imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg',
+          status: 'Deep Learning'
+        },
+        {
+          id: 3,
+          name: 'TensorFlow',
+          imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg',
+          status: 'Deep Learning'
+        },
+        {
+          id: 4,
+          name: 'Scikit-learn',
+          imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/scikitlearn/scikitlearn-original.svg',
+          status: 'Machine Learning'
         },
         {
           id: 5,
-          name: 'NodeJS',
-          imageUrl: 'https://cdn.iconscout.com/icon/free/png-256/free-node-js-1174925.png',
-          status: 'Beginner'
+          name: 'Pandas',
+          imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg',
+          status: 'Data & ETL',
+          lightBg: true
         },
         {
           id: 6,
-          name: 'Tailwind',
-          imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/d/d5/Tailwind_CSS_Logo.svg',
-          status: 'Beginner'
+          name: 'Streamlit',
+          imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/streamlit/streamlit-original.svg',
+          status: 'Data Apps'
         },
         {
           id: 7,
-          name: 'ReactJS',
-          imageUrl: 'https://cdn4.iconfinder.com/data/icons/logos-3/600/React.js_logo-512.png',
-          status: 'Beginner'
+          name: 'Plotly',
+          imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/plotly/plotly-original.svg',
+          status: 'Data Visualization'
         },
         {
           id: 8,
-          name: 'Python',
-          imageUrl: 'https://cdn-icons-png.flaticon.com/512/5968/5968350.png',
-          status: 'Beginner'
+          name: 'Flask',
+          imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg',
+          status: 'REST API',
+          lightBg: true
         },
         {
           id: 9,
-          name: 'PostgreSQL',
-          imageUrl: 'https://cdn-icons-png.flaticon.com/512/10464/10464247.png',
-          status: 'Beginner'
+          name: 'Vue.js',
+          imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg',
+          status: 'Frontend Framework'
         },
         {
           id: 10,
-          name: 'PHP',
-          imageUrl: 'https://cdn-icons-png.flaticon.com/512/15474/15474204.png',
-          status: 'Beginner'
+          name: 'React.js',
+          imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg',
+          status: 'Frontend Library'
         },
         {
           id: 11,
-          name: 'OpenCV',
-          imageUrl: 'https://opencv.org/wp-content/uploads/2019/02/opencv-logo-1.png',
-          status: 'Beginner'
+          name: 'Flutter',
+          imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg',
+          status: 'Mobile Development'
+        },
+        {
+          id: 12,
+          name: 'Laravel',
+          imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg',
+          status: 'Fullstack Web'
+        },
+        {
+          id: 13,
+          name: 'JavaScript',
+          imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg',
+          status: 'Web Development'
+        },
+        {
+          id: 14,
+          name: 'Tailwind CSS',
+          imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg',
+          status: 'UI Styling'
+        },
+        {
+          id: 15,
+          name: 'PostgreSQL',
+          imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg',
+          status: 'Relational DB'
+        },
+        {
+          id: 16,
+          name: 'MySQL',
+          imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg',
+          status: 'Relational DB'
         },
       ],
       tools: [
         {
           id: 1,
           name: 'Git',
-          imageUrl: 'https://git-scm.com/images/logos/downloads/Git-Icon-1788C.png',
+          imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg',
           status: 'Version Control'
         },
         {
@@ -86,141 +215,318 @@ export default {
         },
         {
           id: 3,
-          name: 'NPM',
-          imageUrl: 'https://cdn.iconscout.com/icon/free/png-256/free-npm-3-1175132.png',
-          status: 'Package Manager'
-        },
-        {
-          id: 4,
-          name: 'Composer',
-          imageUrl: 'https://cdn-icons-png.flaticon.com/512/919/919840.png',
-          status: 'Package Manager'
-        },
-        {
-          id: 5,
-          name: 'AWS Cloud',
-          imageUrl: 'https://cdn-icons-png.flaticon.com/512/14777/14777106.png',
-          status: 'Deployment'
-        },
-        {
-          id: 6,
           name: 'VS Code',
-          imageUrl: 'https://cdn-icons-png.flaticon.com/512/15713/15713436.png',
+          imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg',
           status: 'Code Editor'
         },
         {
-          id: 7,
+          id: 4,
+          name: 'Google Colab',
+          imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecolab/googlecolab-original.svg',
+          status: 'ML Notebooks'
+        },
+        {
+          id: 5,
           name: 'Postman',
-          imageUrl: 'https://icon.icepanel.io/Technology/svg/Postman.svg',
-          status: 'API Development'
+          imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg',
+          status: 'API Testing'
+        },
+        {
+          id: 6,
+          name: 'Selenium',
+          imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/selenium/selenium-original.svg',
+          status: 'Test Automation'
+        },
+        {
+          id: 7,
+          name: 'Vite',
+          imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vitejs/vitejs-original.svg',
+          status: 'Build Tool'
         },
         {
           id: 8,
-          name: 'Laragon',
-          imageUrl: 'https://i.pinimg.com/originals/a6/31/32/a631321da408385e13a803084482d05b.png',
-          status: 'DBMS'
+          name: 'Vercel',
+          imageUrl: 'https://assets.vercel.com/image/upload/front/favicon/vercel/180x180.png',
+          status: 'Deployment'
+        },
+        {
+          id: 9,
+          name: 'AWS Cloud',
+          imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg',
+          status: 'Cloud & Deploy'
         },
       ]
     };
   }
 }
 </script>
+
 <template>
-  <div
-    class="bg-[#1e1e1f] px-5 py-5 md:px-12 md:py-10 text-left border border-[#383838] rounded-3xl text-blue-50 mx-3 mb-5">
-    <article data-page="about">
-
-      <header>
-        <div class="text-2xl font-bold text-white mb-5 fadein-bot title-section flex items-center">
-          About Me &nbsp;
-          <div class="h-[1px] w-32 bg-blue-200 md:w-96 aos-init aos-animate" data-aos="zoom-in-left"
-            data-aos-duration="600"></div>
-        </div>
+  <div class="px-5 md:px-10 py-6 space-y-10">
+    <!-- About Card -->
+    <article class="bg-[#1e1e1f] px-6 py-7 md:px-12 md:py-10 text-left border border-[#383838] rounded-2xl text-blue-50">
+      <header class="mb-6">
+        <h2 class="text-2xl md:text-3xl font-bold text-white fadein-bot flex items-center gap-4">
+          <span>About Me</span>
+          <span class="h-[1px] flex-1 max-w-[16rem] bg-blue-200/70"></span>
+        </h2>
       </header>
 
-      <section
-        class="text-sm md:text-lg text-justify flex flex-col gap-4 md:flex-row md:gap-8 md:justify-left md:items-center">
-        <div class="flex justify-center">
-          <img class="w-9/12 rounded-full mb-3 fadein-up"
-            src="/img/profile.png" alt="Foto">
-        </div>
-        <div class="md:w-7/12">
-          <p class="mb-3 md:mb-7 fadein-left fadeins-1">
-            &nbsp; &nbsp; &nbsp; Hello! My name is Muhamad Ramadika Ardiansyah, but you can call me Rama. I am currently a Informatics Engineering student at the National Institute of Technology in Bandung.
-          </p>
-          <p class="mb-3 md:mb-7 fadein-left fadeins-2">
-            &nbsp; &nbsp; &nbsp; My fascination with technology extends beyond the academic realm. I am particularly intrigued by emerging trends in artificial intelligence, software development, and data science. Exploring the ever-evolving landscape of technology allows me to stay at the forefront of innovation.
-          </p>
-          <p class="mb-3 md:mb-7 fadein-left fadeins-3">
-            &nbsp; &nbsp; &nbsp; In addition to my academic pursuits, I am actively involved in campus organizations. Being a part of these groups not only enhances my leadership and teamwork skills but also provides valuable insights into applying technology solutions in real-world scenarios. I believe in the power of collaboration and continuous learning to navigate the dynamic field of technology successfully.
-          </p>
+      <section class="flex flex-col items-center gap-8 md:flex-row md:gap-12">
+        <div class="flex justify-center flex-shrink-0">
+          <img
+            class="w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 lg:w-72 lg:h-72 object-cover rounded-full border-2 border-blue-200/30 fadein-up"
+            src="/img/profile.png"
+            alt="Muhamad Ramadika"
+          >
         </div>
 
+        <div class="flex-1 text-sm md:text-base text-gray-200 leading-relaxed text-justify space-y-4">
+          <p class="fadein-slide fadeins-1">
+            Hello! My name is Muhamad Ramadika Ardiansyah, but you can call me Rama. I am currently an Informatics Engineering student at the National Institute of Technology in Bandung.
+          </p>
+          <p class="fadein-slide fadeins-2">
+            My fascination with technology extends beyond the academic realm. I am particularly intrigued by emerging trends in artificial intelligence, software development, and data science. Exploring the ever-evolving landscape of technology allows me to stay at the forefront of innovation.
+          </p>
+          <p class="fadein-slide fadeins-3">
+            In addition to my academic pursuits, I am actively involved in campus organizations. Being a part of these groups not only enhances my leadership and teamwork skills but also provides valuable insights into applying technology solutions in real-world scenarios. I believe in the power of collaboration and continuous learning to navigate the dynamic field of technology successfully.
+          </p>
+        </div>
       </section>
-
     </article>
-  </div>
 
-  <div class="px-5 py-5 md:px-12 md:py-10 text-left text-blue-50 mx-3">
-    <article data-page="about">
-      <header>
-        <div class="text-2xl font-bold text-white mb-5 fadein-bot title-section flex items-center">
-          <div class="h-[1px] w-10 bg-blue-200 md:w-20 aos-init aos-animate" data-aos="zoom-in-left"
-            data-aos-duration="600"></div>
-          &nbsp; Tech & Skills
-        </div>
+    <!-- Experience Section -->
+    <article class="text-left text-blue-50">
+      <header class="mb-6">
+        <h2 class="text-2xl md:text-3xl font-bold text-white fadein-bot flex items-center gap-4">
+          <span class="h-[1px] w-10 md:w-16 bg-blue-200/70"></span>
+          <span>Experience</span>
+        </h2>
       </header>
+
       <section>
-        <div>
-          <ul class="flex flex-wrap text-sm font-medium text-center text-gray-500 dark:text-gray-400 mb-5">
-            <li class="mr-2">
-              <button class="inline-block px-4 py-3 rounded-lg hover:text-white"
-                :class="{ 'text-blue-200 bg-blue-200 bg-opacity-10': activeTab === 1 }" @click="activeTab = 1">Tech Stack</button>
+        <div class="mb-6">
+          <ul class="flex flex-wrap gap-2 text-sm font-medium">
+            <li>
+              <button
+                class="px-4 py-2.5 rounded-lg transition-colors"
+                :class="activeExpTab === 1 ? 'text-blue-200 bg-blue-200/10 border border-blue-200/40' : 'text-gray-400 hover:text-white border border-transparent'"
+                @click="activeExpTab = 1"
+              >
+                Work Experience
+              </button>
             </li>
-            <li class="mr-2">
-              <button class="inline-block px-4 py-3 rounded-lg hover:text-white"
-                :class="{ 'text-blue-200 bg-blue-200 bg-opacity-10': activeTab === 2 }" @click="activeTab = 2">Tools</button>
+            <li>
+              <button
+                class="px-4 py-2.5 rounded-lg transition-colors"
+                :class="activeExpTab === 2 ? 'text-blue-200 bg-blue-200/10 border border-blue-200/40' : 'text-gray-400 hover:text-white border border-transparent'"
+                @click="activeExpTab = 2"
+              >
+                Organization
+              </button>
             </li>
           </ul>
         </div>
-        <div v-show="activeTab === 1">
-          <div class="grid grid-cols-2 gap-4 pb-32 md:grid-cols-3 md:gap-8 xl:grid-cols-4 xl:gap-10 2xl:gap-12">
-            <div v-for="item in tech" :key="item.id">
-              <div
-                class="item-tech flex cursor-pointer items-center gap-2 rounded border border-blue-200 px-2 py-2 hover:bg-blue-200 hover:bg-opacity-10 md:gap-3 lg:px-3">
-                <div class="flex h-12 w-12 items-center justify-center p-0 lg:h-16 lg:w-16 lg:p-2 zoom-in">
-                  <img alt="HTML" loading="lazy" width="32" height="32" decoding="async" data-nimg="1"
-                    class="img-tech drop-shadow-xl transition-all duration-300 h-[65%] w-[65%] lg:h-[85%] lg:w-[85%]  "
-                    :src="item.imageUrl" style="color: transparent;">
-                </div>
-                <div class="flex items-center text-sm md:text-base lg:text-lg">
-                  <div class="tech font-medium text-secondary transition-all duration-300 translate-y-0 ">{{ item.name }}
+
+        <!-- Work Experience Timeline -->
+        <div v-show="activeExpTab === 1" class="relative border-l border-[#383838] ml-2.5 space-y-6">
+          <div
+            v-for="exp in workExperiences"
+            :key="exp.id"
+            class="relative pl-6 md:pl-8"
+          >
+            <span class="absolute -left-[7px] top-6 h-3.5 w-3.5 rounded-full bg-[#add8e6] ring-4 ring-[#121212]"></span>
+            <div class="rounded-xl border border-[#383838] bg-[#1e1e1f] p-5 md:p-6 hover:border-blue-200/40 transition-colors">
+              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-2">
+                <div class="flex items-start gap-3.5 min-w-0">
+                  <div class="h-12 w-12 md:h-14 md:w-14 flex-shrink-0 rounded-xl bg-white/95 p-1.5 flex items-center justify-center overflow-hidden shadow-sm">
+                    <img
+                      :src="exp.logo"
+                      :alt="exp.company"
+                      loading="lazy"
+                      decoding="async"
+                      class="w-full h-full object-contain"
+                    >
                   </div>
-                  <div
-                    class="status-tech opacity-0 absolute mt-5 text-[10px] text-blue-200 transition-all duration-300 md:text-xs lg:text-sm">
-                    {{ item.status }}</div>
+                  <div class="min-w-0">
+                    <h3 class="text-base md:text-lg font-semibold text-white leading-snug">
+                      {{ exp.role }}
+                    </h3>
+                    <p class="text-sm text-blue-200 font-medium mt-0.5">
+                      {{ exp.company }}
+                      <span class="text-gray-400 font-normal"> · {{ exp.type }}</span>
+                    </p>
+                  </div>
+                </div>
+                <div class="text-xs text-gray-400 sm:text-right flex-shrink-0 pl-[3.875rem] sm:pl-0">
+                  <div class="text-gray-200 font-medium">{{ exp.period }}</div>
+                  <div class="mt-0.5">{{ exp.location }}</div>
+                </div>
+              </div>
+              <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mt-3">
+                {{ exp.description }}
+              </p>
+              <div v-if="exp.skills && exp.skills.length" class="flex flex-wrap gap-2 mt-4">
+                <span
+                  v-for="skill in exp.skills"
+                  :key="skill"
+                  class="px-2.5 py-1 text-[11px] sm:text-xs font-medium rounded-md bg-blue-200/10 text-blue-200 border border-blue-200/25"
+                >
+                  {{ skill }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Organization Timeline -->
+        <div v-show="activeExpTab === 2" class="relative border-l border-[#383838] ml-2.5 space-y-6">
+          <div
+            v-for="org in organizations"
+            :key="org.id"
+            class="relative pl-6 md:pl-8"
+          >
+            <span class="absolute -left-[7px] top-6 h-3.5 w-3.5 rounded-full bg-[#add8e6] ring-4 ring-[#121212]"></span>
+            <div class="rounded-xl border border-[#383838] bg-[#1e1e1f] p-5 md:p-6 hover:border-blue-200/40 transition-colors">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 mb-4 border-b border-[#2f2f31]">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <div class="h-12 w-12 md:h-14 md:w-14 flex-shrink-0 rounded-xl bg-white/95 p-1.5 flex items-center justify-center overflow-hidden shadow-sm">
+                    <img
+                      :src="org.logo"
+                      :alt="org.name"
+                      loading="lazy"
+                      decoding="async"
+                      class="w-full h-full object-contain"
+                    >
+                  </div>
+                  <div class="min-w-0">
+                    <h3 class="text-base md:text-lg font-semibold text-white leading-snug">
+                      {{ org.name }}
+                    </h3>
+                    <p class="text-xs text-gray-400 mt-0.5">{{ org.location }}</p>
+                  </div>
+                </div>
+                <span class="text-xs text-blue-200 font-medium pl-[3.875rem] sm:pl-0 flex-shrink-0">{{ org.type }}</span>
+              </div>
+
+              <div class="space-y-5">
+                <div
+                  v-for="(role, idx) in org.roles"
+                  :key="role.title"
+                  :class="idx > 0 ? 'pt-4 border-t border-[#2f2f31]/70' : ''"
+                >
+                  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                    <h4 class="text-sm md:text-base font-medium text-white">
+                      {{ role.title }}
+                    </h4>
+                    <span class="text-xs text-gray-300 flex-shrink-0">{{ role.period }}</span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mt-2">
+                    {{ role.description }}
+                  </p>
+                  <div v-if="role.skills && role.skills.length" class="flex flex-wrap gap-2 mt-3">
+                    <span
+                      v-for="skill in role.skills"
+                      :key="skill"
+                      class="px-2.5 py-1 text-[11px] sm:text-xs font-medium rounded-md bg-blue-200/10 text-blue-200 border border-blue-200/25"
+                    >
+                      {{ skill }}
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-        <div v-show="activeTab === 2">
-          <div class="grid grid-cols-2 gap-4 pb-32 md:grid-cols-3 md:gap-8 xl:grid-cols-4 xl:gap-10 2xl:gap-12">
-            <div v-for="item in tools" :key="item.id">
-              <div
-                class="item-tech flex cursor-pointer items-center gap-2 rounded border border-blue-200 px-2 py-2 hover:bg-blue-200 hover:bg-opacity-10 md:gap-3 lg:px-3">
-                <div class="flex h-12 w-12 items-center justify-center p-0 lg:h-16 lg:w-16 lg:p-2 zoom-in">
-                  <img alt="HTML" loading="lazy" width="32" height="32" decoding="async" data-nimg="1"
-                    class="img-tech drop-shadow-xl transition-all duration-300 h-[65%] w-[65%] lg:h-[85%] lg:w-[85%]  "
-                    :src="item.imageUrl" style="color: transparent;">
-                </div>
-                <div class="flex items-center text-sm md:text-base lg:text-lg">
-                  <div class="tech font-medium text-secondary transition-all duration-300 translate-y-0 ">{{ item.name }}
-                  </div>
-                  <div
-                    class="status-tech opacity-0 absolute mt-5 text-[10px] text-blue-200 transition-all duration-300 md:text-xs lg:text-sm">
-                    {{ item.status }}</div>
-                </div>
+      </section>
+    </article>
+
+    <!-- Tech & Skills -->
+    <article class="text-left text-blue-50">
+      <header class="mb-6">
+        <h2 class="text-2xl md:text-3xl font-bold text-white fadein-bot flex items-center gap-4">
+          <span class="h-[1px] w-10 md:w-16 bg-blue-200/70"></span>
+          <span>Tech &amp; Skills</span>
+        </h2>
+      </header>
+
+      <section>
+        <div class="mb-6">
+          <ul class="flex flex-wrap gap-2 text-sm font-medium">
+            <li>
+              <button
+                class="px-4 py-2.5 rounded-lg transition-colors"
+                :class="activeTab === 1 ? 'text-blue-200 bg-blue-200/10 border border-blue-200/40' : 'text-gray-400 hover:text-white border border-transparent'"
+                @click="activeTab = 1"
+              >
+                Tech Stack
+              </button>
+            </li>
+            <li>
+              <button
+                class="px-4 py-2.5 rounded-lg transition-colors"
+                :class="activeTab === 2 ? 'text-blue-200 bg-blue-200/10 border border-blue-200/40' : 'text-gray-400 hover:text-white border border-transparent'"
+                @click="activeTab = 2"
+              >
+                Tools
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <div v-show="activeTab === 1" class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 md:gap-5">
+          <div
+            v-for="item in tech"
+            :key="item.id"
+            class="item-tech h-20 md:h-24 flex cursor-pointer items-center gap-3 rounded-xl border border-blue-200/40 bg-[#1e1e1f]/60 px-3 md:px-4 hover:bg-blue-200/10 hover:border-blue-200 transition-colors"
+          >
+            <div
+              class="flex h-11 w-11 md:h-12 md:w-12 flex-shrink-0 items-center justify-center rounded-lg"
+              :class="item.lightBg ? 'bg-white/90 p-1.5' : ''"
+            >
+              <img
+                :alt="item.name"
+                loading="lazy"
+                decoding="async"
+                class="img-tech h-9 w-9 md:h-10 md:w-10 object-contain drop-shadow-lg"
+                :src="item.imageUrl"
+              >
+            </div>
+            <div class="min-w-0 flex flex-col justify-center">
+              <div class="tech-name text-sm md:text-base font-medium text-white truncate">
+                {{ item.name }}
+              </div>
+              <div class="status-tech text-xs text-blue-200 truncate">
+                {{ item.status }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div v-show="activeTab === 2" class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 md:gap-5">
+          <div
+            v-for="item in tools"
+            :key="item.id"
+            class="item-tech h-20 md:h-24 flex cursor-pointer items-center gap-3 rounded-xl border border-blue-200/40 bg-[#1e1e1f]/60 px-3 md:px-4 hover:bg-blue-200/10 hover:border-blue-200 transition-colors"
+          >
+            <div
+              class="flex h-11 w-11 md:h-12 md:w-12 flex-shrink-0 items-center justify-center rounded-lg"
+              :class="item.lightBg ? 'bg-white/90 p-1.5' : ''"
+            >
+              <img
+                :alt="item.name"
+                loading="lazy"
+                decoding="async"
+                class="img-tech h-9 w-9 md:h-10 md:w-10 object-contain drop-shadow-lg"
+                :src="item.imageUrl"
+              >
+            </div>
+            <div class="min-w-0 flex flex-col justify-center">
+              <div class="tech-name text-sm md:text-base font-medium text-white truncate">
+                {{ item.name }}
+              </div>
+              <div class="status-tech text-xs text-blue-200 truncate">
+                {{ item.status }}
               </div>
             </div>
           </div>
@@ -230,18 +536,17 @@ export default {
   </div>
 </template>
 
-<style>
-.fadein-left {
+<style scoped>
+.fadein-slide {
   opacity: 0;
-  animation: fadeInLeft 0.5s ease-out forwards;
+  animation: fadeSlideIn 0.5s ease-out forwards;
 }
 
-@keyframes fadeInLeft {
+@keyframes fadeSlideIn {
   0% {
     opacity: 0;
-    transform: translateX(100%);
+    transform: translateX(24px);
   }
-
   100% {
     opacity: 1;
     transform: translateX(0);
@@ -249,27 +554,41 @@ export default {
 }
 
 .fadeins-1 {
-  animation-delay: 500ms;
+  animation-delay: 200ms;
 }
 
 .fadeins-2 {
-  animation-delay: 800ms;
+  animation-delay: 350ms;
 }
 
-.img-tech,
-.tech {
-  transition: transform 0.3s ease;
+.fadeins-3 {
+  animation-delay: 500ms;
+}
+
+.img-tech {
+  transition: transform 0.25s ease;
 }
 
 .item-tech:hover .img-tech {
-  transform: scale(1.3);
+  transform: scale(1.15);
 }
 
-.item-tech:hover .tech {
-  transform: translateY(-12px);
+.status-tech {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.25s ease, opacity 0.25s ease;
 }
 
 .item-tech:hover .status-tech {
+  max-height: 1.25rem;
   opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fadein-slide {
+    animation: none;
+    opacity: 1;
+  }
 }
 </style>

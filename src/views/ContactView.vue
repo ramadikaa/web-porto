@@ -1,53 +1,44 @@
 <template>
   <transition name="fadeZoomOut">
-    <section class="contact fade-zoom-out">
-      <div class="container">
-        <h1 class="contact-title">Let's Connect!</h1>
-        <p class="contact-description">
-          <!-- Send me a message and be sure to include your email,<br>
-          so I can reach out if needed. -->
+    <section class="px-5 md:px-10 flex flex-col justify-center items-center min-h-[calc(100vh-11rem)] fade-zoom-out">
+      <div class="w-full max-w-xl bg-[#1e1e1f] border border-[#383838] rounded-2xl px-6 py-10 md:px-12 md:py-14 text-center">
+        <h2 class="text-2xl md:text-3xl font-bold text-white mb-3">Let's Connect!</h2>
+        <p class="text-sm md:text-base text-gray-300 mb-8 max-w-md mx-auto leading-relaxed">
+          Feel free to reach out through any of the platforms below.
         </p>
-        <!-- <form class="contact-form" @submit.prevent="showCaptcha">
-          <div class="input-wrapper">
-            <input
-              v-model="formData.name"
-              type="text"
-              placeholder="Your Name"
-              class="input-field"
-              required
-            />
-          </div>
-          <div class="input-wrapper">
-            <textarea
-              v-model="formData.message"
-              rows="4"
-              placeholder="Your Message"
-              class="input-field textarea"
-              required
-            ></textarea>
-          </div>
 
-          <button 
-            type="submit" 
-            class="submit-btn"
-            :disabled="isLoading"
+        <div class="flex flex-wrap justify-center gap-4">
+          <a
+            href="https://wa.me/+6281210638157"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="WhatsApp"
+            class="social-pill"
           >
-            {{ isLoading ? 'Sending...' : 'Send Message' }}
-          </button>
-        </form> -->
+            <i class="fab fa-whatsapp text-xl"></i>
+            <span class="text-sm font-medium">WhatsApp</span>
+          </a>
 
-        <div class="social-links">
-          <a href="https://wa.me/+6281210638157" target="_blank" class="social-icon">
-            <i class="fab fa-whatsapp"></i>
+          <a
+            href="https://instagram.com/ramadikaar"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Instagram"
+            class="social-pill"
+          >
+            <i class="fab fa-instagram text-xl"></i>
+            <span class="text-sm font-medium">Instagram</span>
           </a>
-          <!-- <a href="https://t.me/vionite" target="_blank" class="social-icon">
-            <i class="fab fa-telegram"></i>
-          </a> -->
-          <a href="https://instagram.com/ramadikaar" target="_blank" class="social-icon">
-            <i class="fab fa-instagram"></i>
-          </a>
-          <a href="https://www.linkedin.com/in/muhamad-ramadika-10249b27b/" target="_blank" class="social-icon">
-            <i class="fab fa-linkedin"></i>
+
+          <a
+            href="https://www.linkedin.com/in/muhamad-ramadika-10249b27b/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+            class="social-pill"
+          >
+            <i class="fab fa-linkedin text-xl"></i>
+            <span class="text-sm font-medium">LinkedIn</span>
           </a>
         </div>
       </div>
@@ -86,7 +77,6 @@ export default {
   methods: {
     showCaptcha() {
       this.showCaptchaModal = true;
-      // Initialize reCAPTCHA when modal opens
       this.$nextTick(() => {
         if (window.grecaptcha) {
           this.renderRecaptcha();
@@ -97,7 +87,6 @@ export default {
     },
     closeCaptchaModal() {
       this.showCaptchaModal = false;
-      // Reset reCAPTCHA if it exists
       if (this.recaptchaWidget !== null) {
         window.grecaptcha.reset(this.recaptchaWidget);
       }
@@ -112,48 +101,45 @@ export default {
       }
     },
     async onCaptchaVerified(captchaResponse) {
-      // Close the modal
       this.showCaptchaModal = false;
-      
+
       try {
         this.isLoading = true;
-        
+
         const serviceId = 'service_4euvsrs';
         const templateId = 'template_muvt74j';
         const publicKey = 'HmOnXza70bkghQVKw';
-        
+
         const templateParams = {
           from_name: this.formData.name,
           message: this.formData.message,
-          to_name: 'Reynaldi',
+          to_name: 'Ramadika',
           'g-recaptcha-response': captchaResponse
         };
 
         await emailjs.send(serviceId, templateId, templateParams, publicKey);
-        
+
         await Swal.fire({
           title: 'Success!',
           text: 'Your message has been sent successfully.',
           icon: 'success',
-          confirmButtonColor: '#1e90ff',
-          background: '#1f1f1f',
+          confirmButtonColor: '#add8e6',
+          background: '#1e1e1f',
           color: '#ffffff'
         });
-        
-        // Clear form
+
         this.formData = {
           name: '',
           message: ''
         };
-        
       } catch (error) {
         console.error('Error sending email:', error);
         await Swal.fire({
           title: 'Error!',
           text: 'Failed to send message. Please try again later.',
           icon: 'error',
-          confirmButtonColor: '#1e90ff',
-          background: '#1f1f1f',
+          confirmButtonColor: '#add8e6',
+          background: '#1e1e1f',
           color: '#ffffff'
         });
       } finally {
@@ -168,7 +154,7 @@ export default {
 @keyframes fadeZoomOut {
   0% {
     opacity: 0;
-    transform: scale(0.8) translateY(30px);
+    transform: scale(0.95) translateY(16px);
   }
   100% {
     opacity: 1;
@@ -176,141 +162,32 @@ export default {
   }
 }
 
-.recaptcha-container {
-  display: flex;
-  justify-content: center;
-  margin: 20px 0;
-}
-
 .fade-zoom-out {
-  animation: fadeZoomOut 0.8s ease-in-out;
+  animation: fadeZoomOut 0.55s ease-out;
 }
 
-.contact {
-  background: #141414;
-  color: #ffffff;
-  min-height: 80vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+.social-pill {
+  display: inline-flex;
   align-items: center;
-  padding: 0 20px;
-  box-sizing: border-box;
+  gap: 0.6rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(173, 216, 230, 0.45);
+  background-color: rgba(173, 216, 230, 0.06);
+  color: #bfdbfe;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-.container {
-  max-width: 600px;
-  width: 100%;
-  text-align: center;
-  padding: 40px 20px;
-}
-
-.contact-title {
-  font-size: 2.5rem;
-  font-weight: 600;
-  margin-bottom: 10px;
-  color: #f5f5f5;
-}
-
-.contact-description {
-  font-size: 1rem;
-  margin-bottom: 30px;
-  color: #bbbbbb;
-}
-
-.contact-form {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.input-wrapper {
-  position: relative;
-}
-
-.input-field {
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid transparent;
-  background-color: #1f1f1f;
+.social-pill:hover {
+  background-color: rgba(173, 216, 230, 0.16);
+  border-color: #add8e6;
   color: #ffffff;
-  font-size: 1rem;
-  border-radius: 20px;
-  outline: none;
-  transition: all 0.3s ease;
-}
-
-.input-field:hover,
-.input-field:focus {
-  border-color: #1e90ff;
-  box-shadow: 0 0 8px rgba(30, 144, 255, 0.5);
-  background-color: #222;
-}
-
-.input-field::placeholder {
-  color: #777;
-}
-
-.textarea {
-  resize: none;
-}
-
-.submit-btn {
-  background-color: #1e90ff;
-  color: #ffffff;
-  border: none;
-  padding: 12px;
-  border-radius: 20px;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.2s ease;
-}
-
-.submit-btn:hover {
-  background-color: #1c7cd6;
   transform: translateY(-3px);
-}
-
-.submit-btn:active {
-  transform: translateY(1px);
-}
-
-.social-links {
-  margin-top: 30px;
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-}
-
-.social-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 45px;
-  height: 45px;
-  border-radius: 50%;
-  background-color: #1e90ff;
-  color: white;
-  font-size: 1.5rem;
-  transition: all 0.3s ease;
-}
-
-.social-icon:hover {
-  background-color: #1c7cd6;
-  transform: translateY(-3px);
-}
-
-.social-icon:active {
-  transform: translateY(1px);
 }
 
 .modal-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   background-color: rgba(0, 0, 0, 0.75);
   display: flex;
   justify-content: center;
@@ -319,9 +196,10 @@ export default {
 }
 
 .modal-content {
-  background: #1f1f1f;
+  background: #1e1e1f;
+  border: 1px solid #383838;
   padding: 20px;
-  border-radius: 10px;
+  border-radius: 16px;
   max-width: 400px;
   width: 90%;
 }
@@ -334,7 +212,7 @@ export default {
 }
 
 .modal-header h2 {
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   color: #f5f5f5;
   margin: 0;
 }
@@ -358,27 +236,9 @@ export default {
   margin: 20px 0;
 }
 
-@media (max-width: 768px) {
-  .contact-title {
-    font-size: 2rem;
-  }
-  
-  .contact-description {
-    font-size: 0.9rem;
-  }
-  
-  .input-field {
-    font-size: 0.9rem;
-    padding: 8px 10px;
-  }
-
-  .modal-content {
-    width: 95%;
-  }
-
-  .recaptcha-container {
-    transform: scale(0.9);
-    transform-origin: center;
+@media (prefers-reduced-motion: reduce) {
+  .fade-zoom-out {
+    animation: none;
   }
 }
 </style>
