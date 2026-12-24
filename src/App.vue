@@ -3,14 +3,15 @@
     <!-- Speed Insights Component -->
     <SpeedInsights />
 
-    <header class="fixed top-0 left-0 right-0 z-[98] w-full backdrop-blur-md bg-[#121212]/80 border-b border-[#242426]/60">
-      <nav class="max-w-7xl mx-auto px-5 md:px-10 py-4 md:py-5 flex items-center justify-between">
+    <header class="fixed top-0 left-0 right-0 z-[100] w-full bg-[#121212]/95 backdrop-blur-md border-b border-[#2a2a2d]">
+      <nav class="max-w-7xl mx-auto px-5 md:px-10 h-16 md:h-[72px] flex items-center justify-between">
         <button @click="redirectToHome" class="flex items-center">
           <span class="self-center text-lg md:text-xl text-[#add8e6] font-semibold whitespace-nowrap hover:text-blue-100 transition-colors">
             Ramadika();
           </span>
         </button>
 
+        <!-- Desktop Navigation -->
         <div class="hidden md:flex justify-center items-center" id="desktop-menu">
           <ul class="flex flex-row space-x-8 text-sm font-medium">
             <li>
@@ -31,7 +32,8 @@
           </ul>
         </div>
 
-        <div class="flex items-center gap-3">
+        <!-- Right Actions -->
+        <div class="flex items-center gap-2.5">
           <a
             href="https://www.linkedin.com/in/muhamad-ramadika-10249b27b/"
             target="_blank"
@@ -42,24 +44,44 @@
           >
             <i class="fab fa-linkedin-in text-base"></i>
           </a>
+
+          <!-- Mobile Menu Toggle -->
+          <button
+            type="button"
+            class="md:hidden w-9 h-9 rounded-lg border border-[#383838] bg-[#1e1e1f] flex items-center justify-center text-gray-200 hover:text-[#add8e6] hover:border-[#add8e6] transition-colors"
+            aria-label="Toggle navigation menu"
+            :aria-expanded="mobileMenuOpen"
+            @click="mobileMenuOpen = !mobileMenuOpen"
+          >
+            <i :class="mobileMenuOpen ? 'fas fa-times' : 'fas fa-bars'" class="text-base"></i>
+          </button>
         </div>
       </nav>
+
+      <!-- Mobile Dropdown Menu -->
+      <transition name="slide-down">
+        <div
+          v-show="mobileMenuOpen"
+          class="md:hidden w-full bg-[#161618]/98 backdrop-blur-md border-t border-[#2a2a2d] px-5 py-3 shadow-xl"
+        >
+          <ul class="flex flex-col gap-1 text-sm font-medium">
+            <li v-for="link in navLinks" :key="link.to">
+              <router-link
+                :to="link.to"
+                class="mobile-nav-link block w-full text-left px-4 py-2.5 rounded-lg"
+                @click="mobileMenuOpen = false"
+              >
+                {{ link.label }}
+              </router-link>
+            </li>
+          </ul>
+        </div>
+      </transition>
     </header>
 
-    <main class="max-w-7xl w-full mx-auto flex-1 pt-20 md:pt-24 pb-24 md:pb-10">
+    <main class="max-w-7xl w-full mx-auto flex-1 pt-20 md:pt-24 pb-12">
       <router-view />
     </main>
-
-    <!-- Mobile Bottom Navigation -->
-    <footer class="block md:hidden fixed bottom-0 left-0 right-0 z-[98] rounded-t-2xl border-t border-[#383838] bg-[#121212]/90 backdrop-blur-md">
-      <nav class="flex justify-around items-center py-3 px-2 text-xs font-medium">
-        <router-link to="/" class="mobile-nav-link">Home</router-link>
-        <router-link to="/about" class="mobile-nav-link">About</router-link>
-        <router-link to="/portfolio" class="mobile-nav-link">Project</router-link>
-        <router-link to="/certificate" class="mobile-nav-link">Certificate</router-link>
-        <router-link to="/contact" class="mobile-nav-link">Contact</router-link>
-      </nav>
-    </footer>
   </div>
 </template>
 
@@ -70,8 +92,26 @@ export default {
   components: {
     SpeedInsights,
   },
+  data() {
+    return {
+      mobileMenuOpen: false,
+      navLinks: [
+        { to: '/', label: 'Home' },
+        { to: '/about', label: 'About' },
+        { to: '/portfolio', label: 'Project' },
+        { to: '/certificate', label: 'Certificate' },
+        { to: '/contact', label: 'Contact' },
+      ],
+    };
+  },
+  watch: {
+    $route() {
+      this.mobileMenuOpen = false;
+    },
+  },
   methods: {
     redirectToHome() {
+      this.mobileMenuOpen = false;
       this.$router.push('/');
     },
   },
@@ -82,8 +122,6 @@ export default {
 *,
 *::before,
 *::after {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
 }
 
@@ -141,15 +179,29 @@ body {
 }
 
 .mobile-nav-link {
-  color: #9ca3af;
-  padding: 4px 8px;
-  border-radius: 8px;
+  color: #d1d5db;
   transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.mobile-nav-link:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.05);
 }
 
 .mobile-nav-link.router-link-exact-active {
   color: #add8e6;
   background-color: rgba(173, 216, 230, 0.12);
+}
+
+.slide-down-enter-active,
+.slide-down-leave-active {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.slide-down-enter-from,
+.slide-down-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
 }
 
 .fadein-bot {

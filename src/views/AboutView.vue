@@ -227,33 +227,41 @@ export default {
         },
         {
           id: 5,
+          name: 'Jupyter',
+          imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg',
+          status: 'Data Notebooks'
+        },
+        {
+          id: 6,
           name: 'Postman',
           imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg',
           status: 'API Testing'
         },
         {
-          id: 6,
+          id: 7,
           name: 'Selenium',
           imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/selenium/selenium-original.svg',
           status: 'Test Automation'
         },
         {
-          id: 7,
+          id: 8,
           name: 'Vite',
           imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vitejs/vitejs-original.svg',
           status: 'Build Tool'
         },
         {
-          id: 8,
+          id: 9,
           name: 'Vercel',
           imageUrl: 'https://assets.vercel.com/image/upload/front/favicon/vercel/180x180.png',
-          status: 'Deployment'
+          status: 'Deployment',
+          lightBg: true
         },
         {
-          id: 9,
+          id: 10,
           name: 'AWS Cloud',
           imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg',
-          status: 'Cloud & Deploy'
+          status: 'Cloud & Deploy',
+          lightBg: true
         },
       ]
     };
