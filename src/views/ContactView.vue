@@ -1,8 +1,9 @@
 <template>
   <transition name="fadeZoomOut">
-    <section class="px-5 md:px-10 py-6 flex flex-col justify-center items-center min-h-[calc(100vh-11rem)] fade-zoom-out">
-      <div class="w-full max-w-xl bg-[#1e1e1f] border border-[#383838] rounded-2xl px-6 py-10 md:px-12 md:py-14 text-center">
-        <h2 class="text-2xl md:text-3xl font-bold text-white mb-3">Let's Connect!</h2>
+    <section class="px-3 sm:px-6 md:px-10 py-10 md:py-16 flex flex-col justify-center items-center">
+      <div class="w-full max-w-xl bg-[#15161a] border border-[#26282e] rounded-xl px-4 py-8 sm:px-8 sm:py-10 md:px-12 md:py-12 text-center">
+        <span class="section-eyebrow inline-block mb-2">04 — Contact</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3 tracking-tight">Let's Connect</h2>
         <p class="text-sm md:text-base text-gray-300 mb-8 max-w-md mx-auto leading-relaxed">
           Open to opportunities in AI/ML, data engineering, and fullstack development. Feel free to reach out!
         </p>

@@ -1,46 +1,45 @@
 <template>
-  <div class="min-h-screen flex flex-col relative">
+  <div class="min-h-screen flex flex-col relative isolate">
     <!-- Speed Insights Component -->
     <SpeedInsights />
 
-    <header class="fixed top-0 left-0 right-0 z-[100] w-full bg-[#121212]/95 backdrop-blur-md border-b border-[#2a2a2d]">
-      <nav class="max-w-7xl mx-auto px-5 md:px-10 h-16 md:h-[72px] flex items-center justify-between">
-        <button @click="redirectToHome" class="flex items-center">
-          <span class="self-center text-lg md:text-xl text-[#add8e6] font-semibold whitespace-nowrap hover:text-blue-100 transition-colors">
+    <!-- Subtle single top wash (no orbs, no busy grid) -->
+    <div class="fixed inset-0 -z-10 pointer-events-none top-wash" aria-hidden="true"></div>
+
+    <!-- Fixed Header -->
+    <header class="fixed top-0 left-0 right-0 z-[100] w-full bg-[#0e0f12]/90 backdrop-blur-md border-b border-[#22242a]">
+      <nav class="max-w-7xl mx-auto px-3 sm:px-6 md:px-10 h-16 md:h-[72px] flex items-center justify-between">
+        <a href="#home" class="flex items-center" @click.prevent="scrollToSection('home')">
+          <span class="font-mono self-center text-base sm:text-lg text-[#add8e6] font-semibold whitespace-nowrap tracking-tight hover:text-white transition-colors">
             Ramadika();
           </span>
-        </button>
+        </a>
 
         <!-- Desktop Navigation -->
         <div class="hidden md:flex justify-center items-center" id="desktop-menu">
           <ul class="flex flex-row space-x-8 text-sm font-medium">
-            <li>
-              <router-link to="/" class="nav-link" aria-current="page">Home</router-link>
-            </li>
-            <li>
-              <router-link to="/about" class="nav-link">About</router-link>
-            </li>
-            <li>
-              <router-link to="/portfolio" class="nav-link">Project</router-link>
-            </li>
-            <li>
-              <router-link to="/certificate" class="nav-link">Certificate</router-link>
-            </li>
-            <li>
-              <router-link to="/contact" class="nav-link">Contact</router-link>
+            <li v-for="link in navLinks" :key="link.id">
+              <a
+                :href="'#' + link.id"
+                class="nav-link"
+                :class="{ 'is-active': activeSection === link.id }"
+                @click.prevent="scrollToSection(link.id)"
+              >
+                {{ link.label }}
+              </a>
             </li>
           </ul>
         </div>
 
         <!-- Right Actions -->
-        <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-2">
           <a
             href="https://www.linkedin.com/in/muhamad-ramadika-ardiansyah-s-kom-10249b27b/"
             target="_blank"
             rel="noreferrer"
             aria-label="LinkedIn profile"
             title="LinkedIn"
-            class="w-9 h-9 rounded-lg border border-[#383838] bg-[#1e1e1f] flex items-center justify-center text-gray-200 hover:text-[#add8e6] hover:border-[#add8e6] transition-colors"
+            class="w-9 h-9 rounded-lg border border-[#2a2d35] bg-[#15161a] flex items-center justify-center text-gray-300 hover:text-white hover:border-[#add8e6]/60 transition-colors"
           >
             <i class="fab fa-linkedin-in text-base"></i>
           </a>
@@ -48,7 +47,7 @@
           <!-- Mobile Menu Toggle -->
           <button
             type="button"
-            class="md:hidden w-9 h-9 rounded-lg border border-[#383838] bg-[#1e1e1f] flex items-center justify-center text-gray-200 hover:text-[#add8e6] hover:border-[#add8e6] transition-colors"
+            class="md:hidden w-9 h-9 rounded-lg border border-[#2a2d35] bg-[#15161a] flex items-center justify-center text-gray-300 hover:text-white hover:border-[#add8e6]/60 transition-colors"
             aria-label="Toggle navigation menu"
             :aria-expanded="mobileMenuOpen"
             @click="mobileMenuOpen = !mobileMenuOpen"
@@ -58,37 +57,66 @@
         </div>
       </nav>
 
+      <!-- Scroll Progress Bar -->
+      <div class="h-[2px] w-full bg-transparent overflow-hidden">
+        <div
+          class="h-full bg-[#add8e6] transition-[width] duration-75 ease-out"
+          :style="{ width: scrollProgress + '%' }"
+        ></div>
+      </div>
+
       <!-- Mobile Dropdown Menu -->
       <transition name="slide-down">
         <div
           v-show="mobileMenuOpen"
-          class="md:hidden w-full bg-[#161618] backdrop-blur-md border-t border-[#2a2a2d] px-5 py-3 shadow-2xl"
+          class="md:hidden w-full bg-[#131418] border-t border-[#22242a] px-3 py-3 shadow-2xl"
         >
           <ul class="flex flex-col gap-1 text-sm font-medium">
-            <li v-for="link in navLinks" :key="link.to">
-              <router-link
-                :to="link.to"
-                class="mobile-nav-link block w-full text-left px-4 py-2.5 rounded-lg"
-                @click="mobileMenuOpen = false"
+            <li v-for="(link, idx) in navLinks" :key="link.id">
+              <a
+                :href="'#' + link.id"
+                class="mobile-nav-link flex items-center justify-between w-full text-left px-4 py-2.5 rounded-lg"
+                :class="{ 'is-active': activeSection === link.id }"
+                @click.prevent="scrollToSection(link.id)"
               >
-                {{ link.label }}
-              </router-link>
+                <span>{{ link.label }}</span>
+                <span class="font-mono text-[11px] opacity-45">0{{ idx + 1 }}</span>
+              </a>
             </li>
           </ul>
         </div>
       </transition>
     </header>
 
-    <main class="max-w-7xl w-full mx-auto flex-1 pt-20 md:pt-24 pb-10">
-      <router-view />
+    <!-- One-Page Continuous Scroll Layout -->
+    <main class="max-w-7xl w-full mx-auto flex-1 pt-16 md:pt-[72px]">
+      <section id="home" class="scroll-mt-16 md:scroll-mt-[72px]">
+        <HomeView />
+      </section>
+
+      <section id="about" class="scroll-mt-16 md:scroll-mt-[72px] border-t border-[#1e2026] reveal">
+        <AboutView />
+      </section>
+
+      <section id="portfolio" class="scroll-mt-16 md:scroll-mt-[72px] border-t border-[#1e2026] reveal">
+        <PortfolioView />
+      </section>
+
+      <section id="certificate" class="scroll-mt-16 md:scroll-mt-[72px] border-t border-[#1e2026] reveal">
+        <CertificateView />
+      </section>
+
+      <section id="contact" class="scroll-mt-16 md:scroll-mt-[72px] border-t border-[#1e2026] reveal">
+        <ContactView />
+      </section>
     </main>
 
-    <!-- Compact Footer -->
-    <footer class="border-t border-[#222225] bg-[#101012]/80">
-      <div class="max-w-7xl mx-auto px-5 md:px-10 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+    <!-- Footer -->
+    <footer class="border-t border-[#1e2026] bg-[#0c0d10]">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 md:px-10 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
         <div class="flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3 text-center sm:text-left">
-          <span class="text-[#add8e6] font-semibold">Ramadika();</span>
-          <span class="hidden sm:inline text-[#383838]">|</span>
+          <span class="font-mono text-[#add8e6] font-semibold">Ramadika();</span>
+          <span class="hidden sm:inline text-[#2a2d35]">|</span>
           <span>© {{ currentYear }} Muhamad Ramadika Ardiansyah</span>
         </div>
 
@@ -129,8 +157,8 @@
         type="button"
         aria-label="Back to top"
         title="Back to top"
-        class="fixed bottom-6 right-5 z-[95] w-10 h-10 rounded-full bg-[#1e1e1f]/95 border border-[#383838] text-[#add8e6] shadow-lg backdrop-blur-md hover:bg-[#add8e6] hover:text-[#101318] hover:border-[#add8e6] transition-colors flex items-center justify-center"
-        @click="scrollToTop"
+        class="fixed bottom-5 right-4 z-[95] w-10 h-10 rounded-full bg-[#15161a] border border-[#2a2d35] text-gray-200 hover:text-[#add8e6] hover:border-[#add8e6]/60 transition-colors flex items-center justify-center"
+        @click="scrollToSection('home')"
       >
         <i class="fas fa-arrow-up text-xs"></i>
       </button>
@@ -140,46 +168,115 @@
 
 <script>
 import { SpeedInsights } from "@vercel/speed-insights/vue";
+import HomeView from "./views/HomeView.vue";
+import AboutView from "./views/AboutView.vue";
+import PortfolioView from "./views/PortfolioView.vue";
+import CertificateView from "./views/CertificateView.vue";
+import ContactView from "./views/ContactView.vue";
 
 export default {
   components: {
     SpeedInsights,
+    HomeView,
+    AboutView,
+    PortfolioView,
+    CertificateView,
+    ContactView,
   },
   data() {
     return {
       mobileMenuOpen: false,
       showBackToTop: false,
+      scrollProgress: 0,
+      activeSection: 'home',
       currentYear: new Date().getFullYear(),
+      revealObserver: null,
       navLinks: [
-        { to: '/', label: 'Home' },
-        { to: '/about', label: 'About' },
-        { to: '/portfolio', label: 'Project' },
-        { to: '/certificate', label: 'Certificate' },
-        { to: '/contact', label: 'Contact' },
+        { id: 'home', label: 'Home' },
+        { id: 'about', label: 'About' },
+        { id: 'portfolio', label: 'Project' },
+        { id: 'certificate', label: 'Certificate' },
+        { id: 'contact', label: 'Contact' },
       ],
     };
   },
-  watch: {
-    $route() {
-      this.mobileMenuOpen = false;
-    },
-  },
   mounted() {
     window.addEventListener('scroll', this.handleScroll, { passive: true });
+    document.title = 'Muhamad Ramadika - Portfolio';
+    this.setupScrollReveal();
+
+    const hash = window.location.hash.replace('#', '');
+    if (hash && this.navLinks.some(link => link.id === hash)) {
+      this.$nextTick(() => {
+        setTimeout(() => this.scrollToSection(hash, false), 150);
+      });
+    } else {
+      this.handleScroll();
+    }
   },
   beforeUnmount() {
     window.removeEventListener('scroll', this.handleScroll);
+    if (this.revealObserver) {
+      this.revealObserver.disconnect();
+    }
   },
   methods: {
-    redirectToHome() {
+    setupScrollReveal() {
+      const elements = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        elements.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+
+      this.revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              this.revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.05, rootMargin: '0px 0px -30px 0px' }
+      );
+
+      elements.forEach(el => this.revealObserver.observe(el));
+    },
+    scrollToSection(id, updateHash = true) {
       this.mobileMenuOpen = false;
-      this.$router.push('/');
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.add('is-visible');
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        this.activeSection = id;
+        if (updateHash && window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', id === 'home' ? '/' : '#' + id);
+        }
+      }
     },
     handleScroll() {
-      this.showBackToTop = window.scrollY > 320;
-    },
-    scrollToTop() {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const scrollY = window.scrollY;
+      this.showBackToTop = scrollY > 320;
+
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      this.scrollProgress = Math.min(100, Math.max(0, (scrollY / maxScroll) * 100));
+
+      const trigger = scrollY + 140;
+      let current = 'home';
+
+      for (const link of this.navLinks) {
+        const el = document.getElementById(link.id);
+        if (el && el.offsetTop <= trigger) {
+          current = link.id;
+        }
+      }
+
+      const atBottom = window.innerHeight + scrollY >= document.documentElement.scrollHeight - 40;
+      if (atBottom) {
+        current = 'contact';
+      }
+
+      this.activeSection = current;
     },
   },
 };
@@ -192,24 +289,31 @@ export default {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: hsl(240, 1%, 17%);
-  border-radius: 5px;
+  background: #141519;
 }
 
 ::-webkit-scrollbar-thumb {
+  background: rgba(173, 216, 230, 0.45);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
   background: #add8e6;
-  border-radius: 5px;
 }
 
 body {
-  font-family: 'Poppins', sans-serif;
-  background: hsl(0, 0%, 7%);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: #0e0f12;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   color: #f1f5f9;
@@ -218,31 +322,68 @@ body {
   overflow-y: scroll;
 }
 
+h1, h2, h3, h4 {
+  font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Single calm top radial wash */
+.top-wash {
+  background: radial-gradient(ellipse 70% 42% at 50% 0%, rgba(173, 216, 230, 0.06), transparent 72%);
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Plain editorial section eyebrow (no pill/box) */
+.section-eyebrow {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #add8e6;
+}
+
+/* Nav Link Styles */
 .nav-link {
   position: relative;
   display: inline-flex;
   flex-direction: column;
   font-weight: 500;
   color: #9ca3af;
-  transition: color 0.25s ease;
+  transition: color 0.2s ease;
 }
 
-.nav-link:hover {
+.nav-link:hover,
+.nav-link.is-active {
   color: #ffffff;
 }
 
-.nav-link.router-link-exact-active {
-  color: #ffffff;
-}
-
-.nav-link.router-link-exact-active::after {
+.nav-link::after {
   display: block;
   content: "";
   margin-top: 4px;
-  width: 100%;
-  height: 3px;
+  width: 0;
+  height: 2px;
   border-radius: 9999px;
   background-color: #add8e6;
+  transition: width 0.22s ease;
+}
+
+.nav-link.is-active::after {
+  width: 100%;
 }
 
 .mobile-nav-link {
@@ -252,45 +393,45 @@ body {
 
 .mobile-nav-link:hover {
   color: #ffffff;
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: rgba(255, 255, 255, 0.04);
 }
 
-.mobile-nav-link.router-link-exact-active {
+.mobile-nav-link.is-active {
   color: #add8e6;
-  background-color: rgba(173, 216, 230, 0.12);
+  background-color: rgba(173, 216, 230, 0.08);
 }
 
 .slide-down-enter-active,
 .slide-down-leave-active {
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: opacity 0.18s ease, transform 0.18s ease;
 }
 
 .slide-down-enter-from,
 .slide-down-leave-to {
   opacity: 0;
-  transform: translateY(-8px);
+  transform: translateY(-6px);
 }
 
 .fade-btn-enter-active,
 .fade-btn-leave-active {
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: opacity 0.18s ease, transform 0.18s ease;
 }
 
 .fade-btn-enter-from,
 .fade-btn-leave-to {
   opacity: 0;
-  transform: translateY(8px);
+  transform: translateY(6px);
 }
 
 .fadein-bot {
   opacity: 0;
-  animation: fadeInBot 0.5s ease-out forwards;
+  animation: fadeInBot 0.45s ease-out forwards;
 }
 
 @keyframes fadeInBot {
   from {
     opacity: 0;
-    transform: translateY(-12px);
+    transform: translateY(-10px);
   }
   to {
     opacity: 1;
@@ -300,13 +441,13 @@ body {
 
 .fadein-up {
   opacity: 0;
-  animation: fadeInUp 0.5s ease-out forwards;
+  animation: fadeInUp 0.45s ease-out forwards;
 }
 
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -315,6 +456,14 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
   .fadein-bot,
   .fadein-up {
     animation: none;

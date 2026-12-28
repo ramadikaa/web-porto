@@ -1,36 +1,29 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 
+// One-page portfolio: keep legacy paths redirecting smoothly to their section anchors
 const routes = [
   {
     path: '/',
     name: 'home',
     component: HomeView,
-    meta: { title: 'Home' }
+    meta: { title: 'Muhamad Ramadika - Portfolio' }
   },
   {
     path: '/about',
-    name: 'about',
-    component: () => import('../views/AboutView.vue'),
-    meta: { title: 'About' }
+    redirect: { path: '/', hash: '#about' }
   },
   {
     path: '/portfolio',
-    name: 'portfolio',
-    component: () => import('../views/PortfolioView.vue'),
-    meta: { title: 'Project' }
+    redirect: { path: '/', hash: '#portfolio' }
   },
   {
     path: '/certificate',
-    name: 'certificate',
-    component: () => import('../views/CertificateView.vue'),
-    meta: { title: 'Certificate' }
+    redirect: { path: '/', hash: '#certificate' }
   },
   {
     path: '/contact',
-    name: 'contact',
-    component: () => import('../views/ContactView.vue'),
-    meta: { title: 'Contact' }
+    redirect: { path: '/', hash: '#contact' }
   },
   {
     path: '/:pathMatch(.*)*',
@@ -41,14 +34,12 @@ const routes = [
 const router = createRouter({
   history: createWebHistory(process.env.BASE_URL),
   routes,
-  scrollBehavior() {
+  scrollBehavior(to) {
+    if (to.hash) {
+      return { el: to.hash, behavior: 'smooth' }
+    }
     return { top: 0 }
   }
 })
-
-router.beforeEach((to, from, next) => {
-  document.title = (to.meta.title || 'Home') + ' - Muhamad Ramadika';
-  next();
-});
 
 export default router

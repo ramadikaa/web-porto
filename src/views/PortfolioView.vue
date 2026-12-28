@@ -1,37 +1,36 @@
 <template>
-  <div class="px-5 md:px-10 py-6 text-left text-blue-50">
+  <div class="px-3 sm:px-6 md:px-10 py-8 md:py-12 text-left text-blue-50">
     <article data-page="portfolio">
       <!-- Editorial Header -->
-      <header class="mb-8 md:mb-10 flex flex-col items-center text-center gap-3 fadein-bot">
-        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-medium tracking-widest uppercase text-blue-200 bg-blue-200/10 border border-blue-200/25">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#add8e6]"></span>
-          Selected Work · {{ items.length }} Projects
-        </span>
-        <h2 class="text-3xl md:text-4xl font-bold text-white tracking-tight">
-          Projects Showcase
-        </h2>
-        <p class="max-w-xl text-sm md:text-base text-transparent bg-clip-text bg-gradient-to-r from-slate-100 to-blue-300">
-          A curated mix of AI research, data dashboards, web platforms, and mobile apps I've built.
-        </p>
+      <header class="mb-7 md:mb-10 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+        <div>
+          <span class="section-eyebrow inline-block mb-1.5">02 — Projects</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+            Selected Projects
+          </h2>
+          <p class="max-w-xl text-sm md:text-base text-gray-400 mt-1.5">
+            Data systems, ML research, web platforms, and mobile apps I've built.
+          </p>
+        </div>
 
-        <!-- Category Filter Pills -->
-        <div class="flex flex-wrap justify-center gap-2 mt-3" role="tablist" aria-label="Filter projects by category">
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by category">
           <button
             v-for="cat in categories"
             :key="cat.key"
             type="button"
             role="tab"
             :aria-selected="activeCategory === cat.key"
-            class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all flex items-center gap-2"
+            class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors flex items-center gap-1.5"
             :class="activeCategory === cat.key
-              ? 'bg-[#add8e6] text-[#101318] shadow-lg shadow-[#add8e6]/15'
-              : 'bg-[#1e1e1f] text-gray-300 border border-[#383838] hover:border-blue-200/50 hover:text-white'"
+              ? 'bg-[#add8e6] text-[#0e1116]'
+              : 'bg-[#15161a] text-gray-300 border border-[#26282e] hover:border-[#add8e6]/50 hover:text-white'"
             @click="activeCategory = cat.key"
           >
             <span>{{ cat.label }}</span>
             <span
-              class="text-[11px] px-1.5 py-0.5 rounded-full leading-none"
-              :class="activeCategory === cat.key ? 'bg-[#101318]/15 text-[#101318]' : 'bg-white/5 text-gray-400'"
+              class="font-mono text-[11px]"
+              :class="activeCategory === cat.key ? 'text-[#0e1116]/70' : 'text-gray-500'"
             >
               {{ getCategoryCount(cat.key) }}
             </span>
@@ -42,7 +41,7 @@
       <!-- Featured Hero Spotlight (EEG Final Year Project) -->
       <section v-if="featuredItem" class="mb-6 md:mb-8 fade-zoom-in">
         <div
-          class="featured-card group relative rounded-2xl overflow-hidden bg-[#1a1a1d] border border-[#383838] hover:border-[#add8e6]/50 cursor-pointer grid grid-cols-1 lg:grid-cols-12"
+          class="featured-card group relative rounded-xl overflow-hidden bg-[#15161a] border border-[#26282e] hover:border-[#add8e6]/50 cursor-pointer grid grid-cols-1 lg:grid-cols-12"
           @click="openModal(featuredItem)"
         >
           <!-- Visual Side -->
@@ -68,25 +67,31 @@
             ></div>
 
             <div class="absolute top-3.5 right-3.5 flex items-center gap-2">
-              <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#101318]/90 backdrop-blur-md text-[#add8e6] border border-[#add8e6]/40 shadow">
-                <i class="fas fa-star mr-1 text-[10px]"></i> Featured · Final Year Project
+              <span
+                v-if="featuredItem.statusBadge"
+                class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-amber-400 text-[#0e1116]"
+              >
+                {{ featuredItem.statusBadge }}
+              </span>
+              <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-[#0e0f12]/90 text-[#add8e6] border border-[#add8e6]/40">
+                Featured
               </span>
             </div>
           </div>
 
           <!-- Narrative Side -->
-          <div class="lg:col-span-5 p-6 md:p-8 flex flex-col justify-between gap-5">
+          <div class="lg:col-span-5 p-4 sm:p-6 md:p-8 flex flex-col justify-between gap-4 sm:gap-5">
             <div>
               <div class="flex items-center justify-between text-xs font-mono text-gray-400 mb-3">
                 <span>01 / {{ featuredItem.categoryLabel }}</span>
-                <span class="text-blue-200/90">Research Thesis</span>
+                <span class="text-blue-200/90">{{ featuredItem.subtitle || 'Featured Project' }}</span>
               </div>
 
               <h3 class="text-xl md:text-2xl font-bold text-white leading-snug group-hover:text-[#add8e6] transition-colors">
                 {{ featuredItem.name }}
               </h3>
 
-              <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mt-3 line-clamp-4">
+              <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mt-2.5 sm:mt-3 line-clamp-3 lg:line-clamp-4">
                 {{ featuredItem.status }}
               </p>
 
@@ -123,11 +128,11 @@
       </section>
 
       <!-- Dynamic Bento Showcase Grid -->
-      <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 md:gap-6">
+      <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 sm:gap-5 md:gap-6">
         <div
           v-for="(item, index) in bentoItems"
           :key="item.id"
-          class="bento-item group relative rounded-2xl overflow-hidden bg-[#1a1a1d] border border-[#343438] hover:border-[#add8e6]/45 cursor-pointer flex flex-col"
+          class="bento-item group relative rounded-xl overflow-hidden bg-[#15161a] border border-[#26282e] hover:border-[#add8e6]/45 cursor-pointer flex flex-col"
           :class="getBentoSpan(index)"
           @click="openModal(item)"
         >
@@ -170,21 +175,20 @@
               :href="item.demo"
               target="_blank"
               rel="noreferrer"
-              class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-[#add8e6] text-[#101318] shadow-lg hover:bg-white transition-colors"
+              class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold bg-[#add8e6] text-[#0e1116] hover:bg-white transition-colors"
               @click.stop
             >
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-700 animate-pulse"></span>
-              Live Demo
+              Live Demo <i class="fas fa-external-link-alt text-[9px]"></i>
             </a>
           </div>
 
           <!-- Content Area -->
-          <div class="p-5 md:p-6 flex flex-col flex-grow gap-2.5">
-            <h3 class="text-base md:text-lg font-semibold text-white leading-snug group-hover:text-[#add8e6] transition-colors">
+          <div class="p-4 sm:p-5 md:p-6 flex flex-col flex-grow gap-2 sm:gap-2.5">
+            <h3 class="text-sm sm:text-base md:text-lg font-semibold text-white leading-snug group-hover:text-[#add8e6] transition-colors">
               {{ item.name }}
             </h3>
 
-            <p class="text-xs sm:text-sm text-[#c1c1c1] leading-relaxed line-clamp-3">
+            <p class="text-xs sm:text-sm text-[#c1c1c1] leading-relaxed line-clamp-2 sm:line-clamp-3">
               {{ item.status }}
             </p>
 
@@ -274,6 +278,13 @@
                 <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-blue-200/10 text-blue-200 border border-blue-200/25">
                   {{ selectedItem.categoryLabel }}
                 </span>
+                <span
+                  v-if="selectedItem.statusBadge"
+                  class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/40 inline-flex items-center gap-1.5"
+                >
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                  {{ selectedItem.statusBadge }}
+                </span>
                 <span class="text-xs font-mono text-gray-400">
                   Project #{{ String(selectedItem.order).padStart(2, '0') }}
                 </span>
@@ -287,6 +298,12 @@
             <p class="text-sm sm:text-base text-gray-300 leading-relaxed">
               {{ selectedItem.status }}
             </p>
+
+            <!-- Engineering Note -->
+            <div v-if="selectedItem.note" class="rounded-lg bg-[#0e0f12] border-l-2 border-[#add8e6] px-4 py-3 text-xs sm:text-sm text-gray-300 leading-relaxed">
+              <span class="block font-mono text-[10px] uppercase tracking-wider text-[#add8e6] mb-1">Technical Note</span>
+              {{ selectedItem.note }}
+            </div>
 
             <!-- Highlights / Metrics -->
             <div v-if="selectedItem.highlights" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -367,12 +384,32 @@ export default {
           order: 1,
           featured: true,
           category: 'ai-data',
+          categoryLabel: 'Geohazard · Fullstack & AI',
+          subtitle: 'PVMBG · ESDM',
+          statusBadge: 'In Development',
+          name: 'Panoptes — Geohazard Monitoring & Issue Verification Platform',
+          imageUrl: '/img/portfolio-panoptes.jpg?v=1',
+          status: 'Internal web platform (originally Geohazard News Locator) for collecting, verifying, and mapping Indonesian geological hazards from news portals, social media, BMKG (InaTEWS), and MAGMA. Combines a multi-worker data mining pipeline (FastAPI, Celery, Redis, PostgreSQL/PostGIS) with an AI triage layer and an interactive React + MapLibre GL map dashboard where operators review claims, auto-merge duplicate events, and maintain human-in-the-loop final verification.',
+          note: 'Key challenge: preventing duplicate map events when news, social media, and official BMKG/MAGMA feeds report the same eruption or earthquake. Solved with shared official-ID matching and auto-merge audit logs while keeping hoax labeling strictly human-in-the-loop.',
+          techList: ['React', 'TypeScript', 'MapLibre GL', 'FastAPI', 'Celery', 'Redis', 'PostGIS', 'Docker'],
+          highlights: [
+            { value: '6', label: 'Services' },
+            { value: '5 min', label: 'BMKG Sync' },
+            { value: 'PostGIS', label: 'Spatial Map' },
+            { value: 'AI + Human', label: 'Verification' }
+          ]
+        },
+        {
+          id: 2,
+          order: 2,
+          category: 'ai-data',
           categoryLabel: 'Deep Learning · EEG',
           name: 'Motor Imagery Classification Based on 4-Channel EEG',
           imageUrl: '/img/portfolio-eeg.png?v=1',
           imageFit: 'contain',
           imageBg: 'bg-[#F8FAFC]',
           status: 'Implemented and evaluated 4 deep learning architectures on 4-channel consumer-grade EEG (Muse S Gen 2) across 28 subjects, achieving up to 57.70% accuracy. Identified EEG-TCNet as the optimal edge solution (17K parameters, 52.46 ms latency), validated via Grad-CAM highlighting temporal regions as the most discriminative ROI.',
+          note: 'Why EEG-TCNet: in cross-subject evaluation without calibration, consumer 4-channel EEG hits a clear accuracy ceiling. EEG-TCNet achieved comparable accuracy with only 17K parameters and 52.46 ms inference latency, making it the practical choice for edge deployment.',
           techList: ['Python', 'Deep Learning', 'EEG-TCNet', 'Grad-CAM'],
           highlights: [
             { value: '57.70%', label: 'Peak Accuracy' },
@@ -382,8 +419,20 @@ export default {
           ]
         },
         {
-          id: 2,
-          order: 2,
+          id: 3,
+          order: 3,
+          category: 'web',
+          categoryLabel: 'Personal Portfolio Web',
+          name: 'Anaya Bunga Kirana — Portfolio Website',
+          imageUrl: '/img/portfolio-anayabunga.jpg?v=1',
+          status: 'Designed and built a custom editorial portfolio website for a Communication & Marketing / Sales Brand Ambassador with 4+ years in FMCG. Features a warm cream & dusty-rose visual identity, smooth section transitions, ticker highlights, project showcase, services overview, CV download, and responsive layout deployed on Vercel.',
+          techList: ['Vue 3', 'Vue Router', 'Tailwind CSS', 'Vercel'],
+          github: 'https://github.com/ramadikaa/anayabunga-porto',
+          demo: 'https://anayabunga-porto.vercel.app/'
+        },
+        {
+          id: 4,
+          order: 4,
           category: 'web',
           categoryLabel: 'Frontend Web',
           name: 'Vessel Esport Arena Company Profile',
@@ -394,8 +443,8 @@ export default {
           demo: 'https://vessel-compro.vercel.app'
         },
         {
-          id: 3,
-          order: 3,
+          id: 5,
+          order: 5,
           category: 'ai-data',
           categoryLabel: 'Fullstack Data & API',
           name: 'COVID-19 Public Health Dashboard',
@@ -405,8 +454,8 @@ export default {
           github: 'https://github.com/ramadikaa/public-health-dashboard'
         },
         {
-          id: 4,
-          order: 4,
+          id: 6,
+          order: 6,
           category: 'ai-data',
           categoryLabel: 'Data Analytics',
           name: 'Healthcare Operational Analytics',
@@ -416,8 +465,8 @@ export default {
           github: 'https://github.com/ramadikaa/healthcare_analytics'
         },
         {
-          id: 5,
-          order: 5,
+          id: 7,
+          order: 7,
           category: 'mobile',
           categoryLabel: 'Mobile App',
           name: 'Flutter Mobile App (Suitmedia)',
@@ -427,8 +476,8 @@ export default {
           github: 'https://github.com/ramadikaa/flutter-suitmedia'
         },
         {
-          id: 6,
-          order: 6,
+          id: 8,
+          order: 8,
           category: 'ai-data',
           categoryLabel: 'Machine Learning',
           name: 'Implementation of ML Algorithms for Salary Prediction',
@@ -438,8 +487,8 @@ export default {
           github: 'https://github.com/ramadikaa/gboosting-prediksi-gaji'
         },
         {
-          id: 7,
-          order: 7,
+          id: 9,
+          order: 9,
           category: 'web',
           categoryLabel: 'Expert System',
           name: 'Expert System for Recommending Childrens Learning Styles',
@@ -449,8 +498,8 @@ export default {
           github: 'https://github.com/ramadikaa/Sispak-SRGB'
         },
         {
-          id: 8,
-          order: 8,
+          id: 10,
+          order: 10,
           category: 'ai-data',
           categoryLabel: 'Data Clustering',
           name: 'KMeans-Based University Recommendation System',
@@ -460,8 +509,8 @@ export default {
           github: 'https://github.com/ramadikaa/PTN'
         },
         {
-          id: 9,
-          order: 9,
+          id: 11,
+          order: 11,
           category: 'ai-data',
           categoryLabel: 'Computer Vision',
           name: 'Flower Classification using YOLOv5',
@@ -472,8 +521,8 @@ export default {
           linkType: 'colab'
         },
         {
-          id: 10,
-          order: 10,
+          id: 12,
+          order: 12,
           category: 'web',
           categoryLabel: 'E-Commerce',
           name: 'Satiraksa Website E-Commerce',
@@ -527,35 +576,52 @@ export default {
       if (count === 3) {
         return index === 0 ? 'md:col-span-2 lg:col-span-12' : 'lg:col-span-6';
       }
-      // Asymmetric bento rhythm on desktop for larger lists
+      if (count === 4) return 'lg:col-span-6';
+      if (count === 6) {
+        const sixPattern = [
+          'lg:col-span-7',
+          'lg:col-span-5',
+          'lg:col-span-4',
+          'lg:col-span-4',
+          'lg:col-span-4',
+          'md:col-span-2 lg:col-span-12'
+        ];
+        return sixPattern[index];
+      }
+      // Balanced 12-column asymmetric bento rhythm on desktop (11 items => 7+5, 4+4+4, 6+6, 5+7, 6+6)
       const pattern = [
-        'lg:col-span-7', // Row 1 left (wide)
-        'lg:col-span-5', // Row 1 right
-        'lg:col-span-4', // Row 2 left
-        'lg:col-span-4', // Row 2 center
-        'lg:col-span-4', // Row 2 right
-        'lg:col-span-6', // Row 3 left
-        'lg:col-span-6', // Row 3 right
-        'lg:col-span-5', // Row 4 left
-        'lg:col-span-7'  // Row 4 right (wide)
+        'lg:col-span-7',
+        'lg:col-span-5',
+        'lg:col-span-4',
+        'lg:col-span-4',
+        'lg:col-span-4',
+        'lg:col-span-6',
+        'lg:col-span-6',
+        'lg:col-span-5',
+        'lg:col-span-7',
+        'lg:col-span-6',
+        'lg:col-span-6'
       ];
       return pattern[index % pattern.length];
     },
     getImageHeightClass(index) {
       const count = this.bentoItems.length;
-      if (count === 1) return 'h-64 sm:h-80';
-      if (count === 2) return 'h-56 sm:h-64';
-      if (count === 3) return index === 0 ? 'h-60 sm:h-72' : 'h-52 sm:h-60';
+      if (count === 1) return 'h-52 sm:h-72';
+      if (count === 2 || count === 4) return 'h-44 sm:h-60';
+      if (count === 3) return index === 0 ? 'h-48 sm:h-64' : 'h-44 sm:h-56';
+      if (count === 6 && index === 5) return 'h-44 sm:h-60';
       const tallPattern = [
-        'h-56 lg:h-64',
-        'h-56 lg:h-64',
-        'h-48 lg:h-48',
-        'h-48 lg:h-48',
-        'h-48 lg:h-48',
-        'h-52 lg:h-56',
-        'h-52 lg:h-56',
-        'h-52 lg:h-60',
-        'h-52 lg:h-60'
+        'h-44 sm:h-56 lg:h-64',
+        'h-44 sm:h-56 lg:h-64',
+        'h-40 sm:h-48 lg:h-48',
+        'h-40 sm:h-48 lg:h-48',
+        'h-40 sm:h-48 lg:h-48',
+        'h-44 sm:h-52 lg:h-56',
+        'h-44 sm:h-52 lg:h-56',
+        'h-44 sm:h-52 lg:h-60',
+        'h-44 sm:h-52 lg:h-60',
+        'h-44 sm:h-52 lg:h-56',
+        'h-44 sm:h-52 lg:h-56'
       ];
       return tallPattern[index % tallPattern.length];
     },
@@ -579,13 +645,19 @@ export default {
 <style scoped>
 .featured-card,
 .bento-item {
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .featured-card:hover,
 .bento-item:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 18px 40px -18px rgba(173, 216, 230, 0.22);
+  transform: translateY(-3px);
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .line-clamp-3 {

@@ -105,99 +105,115 @@ export default {
           id: 1,
           name: 'Python',
           imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg',
-          status: 'ML, Data & Backend'
+          status: 'ML, Data & Backend',
+          size: 'xl'
         },
         {
           id: 2,
           name: 'PyTorch',
           imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg',
-          status: 'Deep Learning'
+          status: 'Deep Learning',
+          size: 'xl'
         },
         {
           id: 3,
           name: 'TensorFlow',
           imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg',
-          status: 'Deep Learning'
+          status: 'Deep Learning',
+          size: 'lg'
         },
         {
           id: 4,
           name: 'Scikit-learn',
           imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/scikitlearn/scikitlearn-original.svg',
-          status: 'Machine Learning'
+          status: 'Machine Learning',
+          size: 'lg'
         },
         {
           id: 5,
           name: 'Pandas',
           imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg',
           status: 'Data & ETL',
-          lightBg: true
+          lightBg: true,
+          size: 'md'
         },
         {
           id: 6,
           name: 'Streamlit',
           imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/streamlit/streamlit-original.svg',
-          status: 'Data Apps'
+          status: 'Data Apps',
+          size: 'lg'
         },
         {
           id: 7,
           name: 'Plotly',
           imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/plotly/plotly-original.svg',
-          status: 'Data Visualization'
+          status: 'Data Visualization',
+          size: 'md'
         },
         {
           id: 8,
           name: 'Flask',
           imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg',
           status: 'REST API',
-          lightBg: true
+          lightBg: true,
+          size: 'lg'
         },
         {
           id: 9,
           name: 'Vue.js',
           imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg',
-          status: 'Frontend Framework'
+          status: 'Frontend Framework',
+          size: 'xl'
         },
         {
           id: 10,
           name: 'React.js',
           imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg',
-          status: 'Frontend Library'
+          status: 'Frontend Library',
+          size: 'xl'
         },
         {
           id: 11,
           name: 'Flutter',
           imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg',
-          status: 'Mobile Development'
+          status: 'Mobile Development',
+          size: 'lg'
         },
         {
           id: 12,
           name: 'Laravel',
           imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg',
-          status: 'Fullstack Web'
+          status: 'Fullstack Web',
+          size: 'xl'
         },
         {
           id: 13,
           name: 'JavaScript',
           imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg',
-          status: 'Web Development'
+          status: 'Web Development',
+          size: 'md'
         },
         {
           id: 14,
           name: 'Tailwind CSS',
           imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg',
-          status: 'UI Styling'
+          status: 'UI Styling',
+          size: 'lg'
         },
         {
           id: 15,
           name: 'PostgreSQL',
           imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg',
-          status: 'Relational DB'
+          status: 'Relational DB',
+          size: 'lg'
         },
         {
           id: 16,
           name: 'MySQL',
           imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg',
-          status: 'Relational DB'
+          status: 'Relational DB',
+          size: 'md'
         },
       ],
       tools: [
@@ -205,91 +221,122 @@ export default {
           id: 1,
           name: 'Git',
           imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg',
-          status: 'Version Control'
+          status: 'Version Control',
+          size: 'xl'
         },
         {
           id: 2,
           name: 'GitHub',
           imageUrl: 'https://icon-library.com/images/github-icon-white/github-icon-white-6.jpg',
-          status: 'Git Hosting'
+          status: 'Git Hosting',
+          size: 'xl'
         },
         {
           id: 3,
           name: 'VS Code',
           imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg',
-          status: 'Code Editor'
+          status: 'Code Editor',
+          size: 'xl'
         },
         {
           id: 4,
           name: 'Google Colab',
           imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecolab/googlecolab-original.svg',
-          status: 'ML Notebooks'
+          status: 'ML Notebooks',
+          size: 'lg'
         },
         {
           id: 5,
           name: 'Jupyter',
           imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg',
-          status: 'Data Notebooks'
+          status: 'Data Notebooks',
+          size: 'md'
         },
         {
           id: 6,
           name: 'Postman',
           imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg',
-          status: 'API Testing'
+          status: 'API Testing',
+          size: 'lg'
         },
         {
           id: 7,
           name: 'Selenium',
           imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/selenium/selenium-original.svg',
-          status: 'Test Automation'
+          status: 'Test Automation',
+          size: 'md'
         },
         {
           id: 8,
           name: 'Vite',
           imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vitejs/vitejs-original.svg',
-          status: 'Build Tool'
+          status: 'Build Tool',
+          size: 'md'
         },
         {
           id: 9,
           name: 'Vercel',
           imageUrl: 'https://assets.vercel.com/image/upload/front/favicon/vercel/180x180.png',
           status: 'Deployment',
-          lightBg: true
+          lightBg: true,
+          size: 'lg'
         },
         {
           id: 10,
           name: 'AWS Cloud',
           imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg',
           status: 'Cloud & Deploy',
-          lightBg: true
+          lightBg: true,
+          size: 'lg'
         },
       ]
     };
+  },
+  methods: {
+    getBubbleClass(size) {
+      if (size === 'xl') {
+        return 'px-5 py-3.5 sm:px-6 sm:py-4 gap-3 sm:gap-3.5 border-[#add8e6]/30 bg-[#1a2028]/90';
+      }
+      if (size === 'lg') {
+        return 'px-4 py-3 sm:px-5 sm:py-3.5 gap-2.5 sm:gap-3 border-white/15 bg-[#16171b]/85';
+      }
+      return 'px-3.5 py-2.5 sm:px-4 sm:py-3 gap-2.5 border-white/10 bg-[#16171b]/75';
+    },
+    getIconClass(size) {
+      if (size === 'xl') return 'h-10 w-10 sm:h-12 sm:w-12 md:h-14 md:w-14';
+      if (size === 'lg') return 'h-9 w-9 sm:h-11 sm:w-11';
+      return 'h-8 w-8 sm:h-9 sm:w-9';
+    },
+    getNameClass(size) {
+      if (size === 'xl') return 'text-sm sm:text-base md:text-lg font-bold';
+      if (size === 'lg') return 'text-xs sm:text-sm md:text-base font-semibold';
+      return 'text-xs sm:text-sm font-medium';
+    }
   }
 }
 </script>
 
 <template>
-  <div class="px-5 md:px-10 py-6 space-y-10">
+  <div class="px-3 sm:px-6 md:px-10 py-8 md:py-12 space-y-8 md:space-y-12">
     <!-- About Card -->
-    <article class="bg-[#1e1e1f] px-6 py-7 md:px-12 md:py-10 text-left border border-[#383838] rounded-2xl text-blue-50">
-      <header class="mb-6">
-        <h2 class="text-2xl md:text-3xl font-bold text-white fadein-bot flex items-center gap-4">
-          <span>About Me</span>
-          <span class="h-[1px] flex-1 max-w-[16rem] bg-blue-200/70"></span>
+    <article class="bg-[#15161a] px-4 py-5 sm:px-6 sm:py-7 md:px-10 md:py-9 text-left border border-[#26282e] rounded-xl text-blue-50">
+      <header class="mb-5 md:mb-6">
+        <span class="section-eyebrow inline-block mb-1.5">01 — About</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+          About Me
         </h2>
       </header>
 
-      <section class="flex flex-col items-center gap-8 md:flex-row md:gap-12">
+      <section class="flex flex-col items-center gap-5 md:flex-row md:gap-12">
         <div class="flex justify-center flex-shrink-0">
           <img
-            class="w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 lg:w-72 lg:h-72 object-cover rounded-full border-2 border-blue-200/30 fadein-up"
+            class="w-40 h-40 sm:w-52 sm:h-52 md:w-64 md:h-64 lg:w-72 lg:h-72 object-cover rounded-full border-2 border-blue-200/30 fadein-up"
             src="/img/profile.png"
             alt="Muhamad Ramadika"
           >
         </div>
 
-        <div class="flex-1 text-sm md:text-base text-gray-200 leading-relaxed text-left sm:text-justify space-y-4">
+        <div class="flex-1 text-xs sm:text-sm md:text-base text-gray-200 leading-relaxed text-left sm:text-justify space-y-3 md:space-y-4">
           <p class="fadein-slide fadeins-1">
             Hello! My name is Muhamad Ramadika Ardiansyah, S.Kom., but you can call me Rama. I am an Informatics Engineering graduate from the National Institute of Technology (ITENAS) Bandung, graduating with Cumlaude honors (GPA 3.75/4.00).
           </p>
@@ -305,17 +352,17 @@ export default {
 
     <!-- Education Section -->
     <article class="text-left text-blue-50">
-      <header class="mb-6">
-        <h2 class="text-2xl md:text-3xl font-bold text-white fadein-bot flex items-center gap-4">
-          <span class="h-[1px] w-10 md:w-16 bg-blue-200/70"></span>
-          <span>Education</span>
+      <header class="mb-5 md:mb-6">
+        <span class="section-eyebrow inline-block mb-1.5">01.1 — Education</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+          Education
         </h2>
       </header>
 
-      <div class="rounded-2xl border border-[#383838] bg-[#1e1e1f] p-5 md:p-7 hover:border-blue-200/40 transition-colors">
-        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-          <div class="flex items-start gap-4 min-w-0">
-            <div class="h-14 w-14 md:h-16 md:w-16 flex-shrink-0 rounded-xl bg-white/95 p-1.5 flex items-center justify-center overflow-hidden shadow-sm">
+      <div class="rounded-xl border border-[#26282e] bg-[#15161a] p-4 sm:p-5 md:p-7 hover:border-[#add8e6]/40 transition-colors">
+        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 sm:gap-4">
+          <div class="flex items-start gap-3 sm:gap-4 min-w-0">
+            <div class="h-12 w-12 sm:h-14 sm:w-14 md:h-16 md:w-16 flex-shrink-0 rounded-xl bg-white/95 p-1.5 flex items-center justify-center overflow-hidden shadow-sm">
               <img
                 src="/img/experience/itenas.png"
                 alt="Institut Teknologi Nasional (ITENAS)"
@@ -325,26 +372,26 @@ export default {
               >
             </div>
             <div class="min-w-0">
-              <h3 class="text-lg md:text-xl font-semibold text-white leading-snug">
+              <h3 class="text-base sm:text-lg md:text-xl font-semibold text-white leading-snug">
                 Institut Teknologi Nasional (ITENAS) Bandung
               </h3>
-              <p class="text-sm md:text-base text-blue-200 font-medium mt-0.5">
+              <p class="text-xs sm:text-sm md:text-base text-blue-200 font-medium mt-0.5">
                 Bachelor of Informatics Engineering (S.Kom.)
               </p>
-              <div class="flex flex-wrap gap-2 mt-3">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#add8e6]/15 text-[#add8e6] border border-[#add8e6]/35">
+              <div class="flex flex-wrap gap-1.5 sm:gap-2 mt-2.5">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-[#add8e6]/15 text-[#add8e6] border border-[#add8e6]/35">
                   <i class="fas fa-award text-[10px]"></i> Cumlaude
                 </span>
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/5 text-gray-200 border border-[#383838]">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-white/5 text-gray-200 border border-[#383838]">
                   GPA 3.75 / 4.00
                 </span>
               </div>
             </div>
           </div>
 
-          <div class="text-xs sm:text-right flex-shrink-0 pl-[4.5rem] sm:pl-0">
-            <div class="text-gray-200 font-medium text-sm">Sep 2022 – Sep 2026</div>
-            <div class="text-gray-400 mt-0.5">Bandung, West Java</div>
+          <div class="text-xs sm:text-right flex-shrink-0 flex sm:block items-center justify-between gap-2 pt-1 sm:pt-0">
+            <div class="text-gray-200 font-medium text-xs sm:text-sm">Sep 2022 – Sep 2026</div>
+            <div class="text-gray-400 sm:mt-0.5">Bandung, West Java</div>
           </div>
         </div>
 
@@ -357,10 +404,10 @@ export default {
 
     <!-- Experience Section -->
     <article class="text-left text-blue-50">
-      <header class="mb-6">
-        <h2 class="text-2xl md:text-3xl font-bold text-white fadein-bot flex items-center gap-4">
-          <span class="h-[1px] w-10 md:w-16 bg-blue-200/70"></span>
-          <span>Experience</span>
+      <header class="mb-5 md:mb-6">
+        <span class="section-eyebrow inline-block mb-1.5">01.2 — Experience</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+          Experience
         </h2>
       </header>
 
@@ -389,17 +436,17 @@ export default {
         </div>
 
         <!-- Work Experience Timeline -->
-        <div v-show="activeExpTab === 1" class="relative border-l border-[#383838] ml-2.5 space-y-6">
+        <div v-show="activeExpTab === 1" class="relative border-l border-[#383838] ml-1.5 sm:ml-2.5 space-y-4 sm:space-y-6">
           <div
             v-for="exp in workExperiences"
             :key="exp.id"
-            class="relative pl-6 md:pl-8"
+            class="relative pl-4 sm:pl-6 md:pl-8"
           >
-            <span class="absolute -left-[7px] top-6 h-3.5 w-3.5 rounded-full bg-[#add8e6] ring-4 ring-[#121212]"></span>
-            <div class="rounded-xl border border-[#383838] bg-[#1e1e1f] p-5 md:p-6 hover:border-blue-200/40 transition-colors">
-              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-2">
-                <div class="flex items-start gap-3.5 min-w-0">
-                  <div class="h-12 w-12 md:h-14 md:w-14 flex-shrink-0 rounded-xl bg-white/95 p-1.5 flex items-center justify-center overflow-hidden shadow-sm">
+            <span class="absolute -left-[6px] sm:-left-[7px] top-5 sm:top-6 h-3 w-3 sm:h-3.5 sm:w-3.5 rounded-full bg-[#add8e6] ring-4 ring-[#121212]"></span>
+            <div class="rounded-xl border border-[#383838] bg-[#1e1e1f] p-3.5 sm:p-5 md:p-6 hover:border-blue-200/40 transition-colors">
+              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-2">
+                <div class="flex items-start gap-3 sm:gap-3.5 min-w-0">
+                  <div class="h-11 w-11 sm:h-12 sm:w-12 md:h-14 md:w-14 flex-shrink-0 rounded-xl bg-white/95 p-1.5 flex items-center justify-center overflow-hidden shadow-sm">
                     <img
                       :src="exp.logo"
                       :alt="exp.company"
@@ -409,28 +456,28 @@ export default {
                     >
                   </div>
                   <div class="min-w-0">
-                    <h3 class="text-base md:text-lg font-semibold text-white leading-snug">
+                    <h3 class="text-sm sm:text-base md:text-lg font-semibold text-white leading-snug">
                       {{ exp.role }}
                     </h3>
-                    <p class="text-sm text-blue-200 font-medium mt-0.5">
+                    <p class="text-xs sm:text-sm text-blue-200 font-medium mt-0.5">
                       {{ exp.company }}
                       <span class="text-gray-400 font-normal"> · {{ exp.type }}</span>
                     </p>
                   </div>
                 </div>
-                <div class="text-xs text-gray-400 sm:text-right flex-shrink-0 pl-[3.875rem] sm:pl-0">
+                <div class="text-[11px] sm:text-xs text-gray-400 sm:text-right flex-shrink-0 flex sm:block items-center justify-between gap-2">
                   <div class="text-gray-200 font-medium">{{ exp.period }}</div>
-                  <div class="mt-0.5">{{ exp.location }}</div>
+                  <div class="sm:mt-0.5">{{ exp.location }}</div>
                 </div>
               </div>
-              <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mt-3">
+              <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mt-2.5 sm:mt-3">
                 {{ exp.description }}
               </p>
-              <div v-if="exp.skills && exp.skills.length" class="flex flex-wrap gap-2 mt-4">
+              <div v-if="exp.skills && exp.skills.length" class="flex flex-wrap gap-1.5 sm:gap-2 mt-3 sm:mt-4">
                 <span
                   v-for="skill in exp.skills"
                   :key="skill"
-                  class="px-2.5 py-1 text-[11px] sm:text-xs font-medium rounded-md bg-blue-200/10 text-blue-200 border border-blue-200/25"
+                  class="px-2 py-0.5 sm:px-2.5 sm:py-1 text-[11px] sm:text-xs font-medium rounded-md bg-blue-200/10 text-blue-200 border border-blue-200/25"
                 >
                   {{ skill }}
                 </span>
@@ -440,17 +487,17 @@ export default {
         </div>
 
         <!-- Organization Timeline -->
-        <div v-show="activeExpTab === 2" class="relative border-l border-[#383838] ml-2.5 space-y-6">
+        <div v-show="activeExpTab === 2" class="relative border-l border-[#383838] ml-1.5 sm:ml-2.5 space-y-4 sm:space-y-6">
           <div
             v-for="org in organizations"
             :key="org.id"
-            class="relative pl-6 md:pl-8"
+            class="relative pl-4 sm:pl-6 md:pl-8"
           >
-            <span class="absolute -left-[7px] top-6 h-3.5 w-3.5 rounded-full bg-[#add8e6] ring-4 ring-[#121212]"></span>
-            <div class="rounded-xl border border-[#383838] bg-[#1e1e1f] p-5 md:p-6 hover:border-blue-200/40 transition-colors">
-              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 mb-4 border-b border-[#2f2f31]">
-                <div class="flex items-center gap-3.5 min-w-0">
-                  <div class="h-12 w-12 md:h-14 md:w-14 flex-shrink-0 rounded-xl bg-white/95 p-1.5 flex items-center justify-center overflow-hidden shadow-sm">
+            <span class="absolute -left-[6px] sm:-left-[7px] top-5 sm:top-6 h-3 w-3 sm:h-3.5 sm:w-3.5 rounded-full bg-[#add8e6] ring-4 ring-[#121212]"></span>
+            <div class="rounded-xl border border-[#383838] bg-[#1e1e1f] p-3.5 sm:p-5 md:p-6 hover:border-blue-200/40 transition-colors">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 sm:pb-4 mb-3 sm:mb-4 border-b border-[#2f2f31]">
+                <div class="flex items-center gap-3 sm:gap-3.5 min-w-0">
+                  <div class="h-11 w-11 sm:h-12 sm:w-12 md:h-14 md:w-14 flex-shrink-0 rounded-xl bg-white/95 p-1.5 flex items-center justify-center overflow-hidden shadow-sm">
                     <img
                       :src="org.logo"
                       :alt="org.name"
@@ -460,13 +507,13 @@ export default {
                     >
                   </div>
                   <div class="min-w-0">
-                    <h3 class="text-base md:text-lg font-semibold text-white leading-snug">
+                    <h3 class="text-sm sm:text-base md:text-lg font-semibold text-white leading-snug">
                       {{ org.name }}
                     </h3>
-                    <p class="text-xs text-gray-400 mt-0.5">{{ org.location }}</p>
+                    <p class="text-[11px] sm:text-xs text-gray-400 mt-0.5">{{ org.location }}</p>
                   </div>
                 </div>
-                <span class="text-xs text-blue-200 font-medium pl-[3.875rem] sm:pl-0 flex-shrink-0">{{ org.type }}</span>
+                <span class="text-xs text-blue-200 font-medium flex-shrink-0">{{ org.type }}</span>
               </div>
 
               <div class="space-y-5">
@@ -503,91 +550,122 @@ export default {
 
     <!-- Tech & Skills -->
     <article class="text-left text-blue-50">
-      <header class="mb-6">
-        <h2 class="text-2xl md:text-3xl font-bold text-white fadein-bot flex items-center gap-4">
-          <span class="h-[1px] w-10 md:w-16 bg-blue-200/70"></span>
-          <span>Tech &amp; Skills</span>
+      <header class="mb-5 md:mb-6">
+        <span class="section-eyebrow inline-block mb-1.5">01.3 — Capabilities</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+          Tech &amp; Skills
         </h2>
       </header>
 
-      <section>
-        <div class="mb-6">
+      <section class="relative">
+        <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <ul class="flex flex-wrap gap-2 text-sm font-medium">
             <li>
               <button
-                class="px-4 py-2.5 rounded-lg transition-colors"
-                :class="activeTab === 1 ? 'text-blue-200 bg-blue-200/10 border border-blue-200/40' : 'text-gray-400 hover:text-white border border-transparent'"
+                class="px-4 py-2 rounded-full transition-all"
+                :class="activeTab === 1 ? 'bg-[#add8e6] text-[#0e1116] font-semibold shadow-lg shadow-[#add8e6]/15' : 'text-gray-300 bg-white/[0.04] border border-white/10 hover:text-white hover:border-[#add8e6]/40'"
                 @click="activeTab = 1"
               >
                 Tech Stack
+                <span class="font-mono text-[11px] ml-1 opacity-70">{{ tech.length }}</span>
               </button>
             </li>
             <li>
               <button
-                class="px-4 py-2.5 rounded-lg transition-colors"
-                :class="activeTab === 2 ? 'text-blue-200 bg-blue-200/10 border border-blue-200/40' : 'text-gray-400 hover:text-white border border-transparent'"
+                class="px-4 py-2 rounded-full transition-all"
+                :class="activeTab === 2 ? 'bg-[#add8e6] text-[#0e1116] font-semibold shadow-lg shadow-[#add8e6]/15' : 'text-gray-300 bg-white/[0.04] border border-white/10 hover:text-white hover:border-[#add8e6]/40'"
                 @click="activeTab = 2"
               >
                 Tools
+                <span class="font-mono text-[11px] ml-1 opacity-70">{{ tools.length }}</span>
               </button>
             </li>
           </ul>
+          <span class="hidden sm:inline font-mono text-[11px] text-gray-400">
+            Hover a badge to see focus area
+          </span>
         </div>
 
-        <div v-show="activeTab === 1" class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 md:gap-5">
+        <!-- Floating Tech Stack Cloud -->
+        <div
+          v-show="activeTab === 1"
+          class="relative z-10 flex flex-wrap items-center justify-center gap-3.5 sm:gap-5 py-4 max-w-6xl mx-auto"
+        >
           <div
-            v-for="item in tech"
+            v-for="(item, idx) in tech"
             :key="item.id"
-            class="item-tech h-[72px] sm:h-20 md:h-24 flex cursor-pointer items-center gap-2.5 sm:gap-3 rounded-xl border border-blue-200/40 bg-[#1e1e1f]/60 px-2.5 sm:px-3 md:px-4 hover:bg-blue-200/10 hover:border-blue-200 transition-colors"
+            class="float-bubble group relative flex cursor-pointer items-center rounded-2xl border backdrop-blur-md shadow-lg shadow-black/25 hover:border-[#add8e6]/75 hover:bg-[#1e232c]/95 hover:shadow-[#add8e6]/15"
+            :class="getBubbleClass(item.size)"
+            :style="{
+              '--float-duration': (3.6 + (idx % 5) * 0.45) + 's',
+              '--float-delay': ((idx % 7) * -0.55) + 's',
+              '--float-dist': (idx % 2 === 0 ? '-6px' : '-9px')
+            }"
           >
             <div
-              class="flex h-9 w-9 sm:h-11 sm:w-11 md:h-12 md:w-12 flex-shrink-0 items-center justify-center rounded-lg"
-              :class="item.lightBg ? 'bg-white/90 p-1 sm:p-1.5' : ''"
+              class="flex flex-shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110"
+              :class="[getIconClass(item.size), item.lightBg ? 'bg-white/95 p-1.5' : 'bg-white/[0.04] p-1']"
             >
               <img
                 :alt="item.name"
                 loading="lazy"
                 decoding="async"
-                class="img-tech h-7 w-7 sm:h-9 sm:w-9 md:h-10 md:w-10 object-contain drop-shadow-lg"
+                class="w-full h-full object-contain drop-shadow"
                 :src="item.imageUrl"
               >
             </div>
-            <div class="min-w-0 flex flex-col justify-center">
-              <div class="tech-name text-xs sm:text-sm md:text-base font-medium text-white truncate">
+            <div class="flex flex-col leading-tight">
+              <span
+                class="text-white whitespace-nowrap group-hover:text-[#add8e6] transition-colors"
+                :class="getNameClass(item.size)"
+              >
                 {{ item.name }}
-              </div>
-              <div class="status-tech text-[10px] sm:text-xs text-blue-200 truncate">
+              </span>
+              <span class="status-pill font-mono text-[10px] sm:text-[11px] text-blue-200/90 whitespace-nowrap">
                 {{ item.status }}
-              </div>
+              </span>
             </div>
           </div>
         </div>
 
-        <div v-show="activeTab === 2" class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 md:gap-5">
+        <!-- Floating Tools Cloud -->
+        <div
+          v-show="activeTab === 2"
+          class="relative z-10 flex flex-wrap items-center justify-center gap-3.5 sm:gap-5 py-4 max-w-6xl mx-auto"
+        >
           <div
-            v-for="item in tools"
+            v-for="(item, idx) in tools"
             :key="item.id"
-            class="item-tech h-[72px] sm:h-20 md:h-24 flex cursor-pointer items-center gap-2.5 sm:gap-3 rounded-xl border border-blue-200/40 bg-[#1e1e1f]/60 px-2.5 sm:px-3 md:px-4 hover:bg-blue-200/10 hover:border-blue-200 transition-colors"
+            class="float-bubble group relative flex cursor-pointer items-center rounded-2xl border backdrop-blur-md shadow-lg shadow-black/25 hover:border-[#add8e6]/75 hover:bg-[#1e232c]/95 hover:shadow-[#add8e6]/15"
+            :class="getBubbleClass(item.size)"
+            :style="{
+              '--float-duration': (3.8 + (idx % 4) * 0.5) + 's',
+              '--float-delay': ((idx % 6) * -0.6) + 's',
+              '--float-dist': (idx % 2 === 0 ? '-6px' : '-9px')
+            }"
           >
             <div
-              class="flex h-9 w-9 sm:h-11 sm:w-11 md:h-12 md:w-12 flex-shrink-0 items-center justify-center rounded-lg"
-              :class="item.lightBg ? 'bg-white/90 p-1 sm:p-1.5' : ''"
+              class="flex flex-shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110"
+              :class="[getIconClass(item.size), item.lightBg ? 'bg-white/95 p-1.5' : 'bg-white/[0.04] p-1']"
             >
               <img
                 :alt="item.name"
                 loading="lazy"
                 decoding="async"
-                class="img-tech h-7 w-7 sm:h-9 sm:w-9 md:h-10 md:w-10 object-contain drop-shadow-lg"
+                class="w-full h-full object-contain drop-shadow"
                 :src="item.imageUrl"
               >
             </div>
-            <div class="min-w-0 flex flex-col justify-center">
-              <div class="tech-name text-xs sm:text-sm md:text-base font-medium text-white truncate">
+            <div class="flex flex-col leading-tight">
+              <span
+                class="text-white whitespace-nowrap group-hover:text-[#add8e6] transition-colors"
+                :class="getNameClass(item.size)"
+              >
                 {{ item.name }}
-              </div>
-              <div class="status-tech text-[10px] sm:text-xs text-blue-200 truncate">
+              </span>
+              <span class="status-pill font-mono text-[10px] sm:text-[11px] text-blue-200/90 whitespace-nowrap">
                 {{ item.status }}
-              </div>
+              </span>
             </div>
           </div>
         </div>
@@ -625,28 +703,31 @@ export default {
   animation-delay: 500ms;
 }
 
-.img-tech {
-  transition: transform 0.25s ease;
+.float-bubble {
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
 }
 
-.item-tech:hover .img-tech {
-  transform: scale(1.15);
+.float-bubble:hover {
+  transform: translateY(-4px);
+  z-index: 20;
 }
 
-.status-tech {
+.status-pill {
   max-height: 0;
   opacity: 0;
   overflow: hidden;
-  transition: max-height 0.25s ease, opacity 0.25s ease;
+  transition: max-height 0.25s ease, opacity 0.25s ease, margin-top 0.25s ease;
 }
 
-.item-tech:hover .status-tech {
+.float-bubble:hover .status-pill {
   max-height: 1.25rem;
   opacity: 1;
+  margin-top: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fadein-slide {
+  .fadein-slide,
+  .float-bubble {
     animation: none;
     opacity: 1;
   }
